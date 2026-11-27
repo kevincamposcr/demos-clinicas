@@ -38,7 +38,23 @@ $$(".split").forEach(el => {
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
 }, { threshold: .15, rootMargin: "0px 0px -5% 0px" });
-$$(".rise,.split,.reveal").forEach(el => io.observe(el));
+const readyFns = [];
+const whenReady = (fn) => document.documentElement.classList.contains("ready") ? fn() : readyFns.push(fn);
+const startPage = () => { $$(".rise,.split,.reveal").forEach(el => io.observe(el)); readyFns.forEach(f => f()); document.documentElement.classList.add("ready"); };
+
+// Entrada de la página: una cortina breve con el nombre de la clínica (solo la primera vez de cada visita)
+(() => {
+  const cur = $("#curtain");
+  let seen = false; try { seen = !!sessionStorage.getItem("intro-" + location.pathname); } catch (e) {}
+  if (!cur || reduce || seen) { cur && cur.remove(); startPage(); return; }
+  document.documentElement.classList.add("intro");
+  const done = () => {
+    cur.classList.add("out"); document.documentElement.classList.remove("intro");
+    try { sessionStorage.setItem("intro-" + location.pathname, "1"); } catch (e) {}
+    setTimeout(startPage, 380); setTimeout(() => cur.remove(), 1200);
+  };
+  setTimeout(done, 1250);
+})();
 
 // Fotos reales opcionales: el <img> se crea solo si el archivo existe en img/.
 // Así la página se ve completa con o sin fotos, y no hay que tocar el código al agregarlas.
@@ -72,13 +88,13 @@ $$("[data-frame][data-photos]").forEach(frame => {
    ===================================================================== */
 const hero = $(".hero"), stage = $("#stage"), nav = $("#nav");
 const tickerEl = $(".ticker"), tickerTrack = $(".ticker-track");
-const steps = $(".steps");
+const steps = $(".steps"), bar = $("#progress");
 let ticking = false;
 function onScroll() {
   const y = scrollY, h = hero ? hero.offsetHeight : innerHeight;
   nav.classList.toggle("solid", y > 24);
   document.documentElement.classList.toggle("past-hero", y > h * .7);
-  document.documentElement.style.setProperty("--sy", y.toFixed(0));
+  if (bar) bar.style.transform = `scaleX(${clamp(y / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1).toFixed(4)})`;
   if (!reduce) {
     if (stage) stage.style.setProperty("--hs", clamp(y / (h * .8), 0, 1).toFixed(3));
     if (tickerEl && tickerTrack && tickerEl.dataset.scroll !== "off") {
@@ -306,6 +322,53 @@ const BOOKING = {
   show(1);
 })();
 
+
+/* =====================================================================
+   6b) CAPA DINÁMICA: estado "abierto ahora", horario de hoy, contadores y botones magnéticos
+   ===================================================================== */
+(() => {
+  const f12 = (v) => { const hh = Math.floor(v), mm = Math.round((v - hh) * 60); return `${((hh + 11) % 12) + 1}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${hh < 12 ? "a. m." : "p. m."}`; };
+  const status = () => {
+    const now = new Date(), rs = BOOKING.hours[now.getDay()], h = now.getHours() + now.getMinutes() / 60;
+    const open = rs && rs.find(([a, b]) => h >= a && h < b);
+    if (open) return { on: 1, text: `Abierto ahora · hasta las ${f12(open[1])}` };
+    const next = rs && rs.find(([a]) => h < a);
+    return { on: 0, text: next ? `Cerrado · hoy abre a las ${f12(next[0])}` : "Cerrado por hoy" };
+  };
+  const pill = $("#navOpen");
+  const paint = () => { if (!pill) return; const s = status(); pill.hidden = false; pill.dataset.on = s.on; $("span", pill).textContent = s.text; };
+  paint(); setInterval(paint, 60000);
+
+  // Horario de hoy resaltado en la sección de contacto
+  const dow = new Date().getDay();
+  $$(".hours [data-days]").forEach(l => l.classList.toggle("today", l.dataset.days.split(",").map(Number).includes(dow)));
+
+  // Contadores: la calificación sube hasta su valor al aparecer
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  whenReady(() => {
+    const els = $$("[data-count]");
+    if (reduce || !els.length) return;
+    const cio = new IntersectionObserver((es) => es.forEach(e => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      const el = e.target, to = parseFloat(el.dataset.count), dec = (el.dataset.count.split(".")[1] || "").length, t0 = performance.now();
+      const tick = (t) => { const k = clamp((t - t0) / 1300, 0, 1); el.textContent = (to * ease(k)).toFixed(dec); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: .5 });
+    els.forEach(el => cio.observe(el));
+  });
+
+  // Botones magnéticos (solo con ratón)
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    $$(".hero .btn,.nav .btn,.book .btn-lg,.contact .btn").forEach(b => {
+      b.addEventListener("pointermove", (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${(((e.clientX - r.left) / r.width - .5) * 12).toFixed(1)}px ${(((e.clientY - r.top) / r.height - .5) * 9).toFixed(1)}px`;
+      });
+      b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+    });
+  }
+})();
+
 /* =====================================================================
    6) MOVIMIENTO PROPIO DE CADA ESTILO (un momento principal por página)
    ===================================================================== */
@@ -314,7 +377,7 @@ const BOOKING = {
 
   // Revista: la insignia gira con el scroll y las reseñas se recorren de lado
   if (SKIN === "A") {
-    const badge = $(".badge");
+    const badge = $(".badge .ring");
     if (badge && !reduce) addEventListener("scroll", () => badge.style.setProperty("--rot", (scrollY * .12).toFixed(1) + "deg"), { passive: true });
     if (wall) {
       const prev = $("#rvPrev"), next = $("#rvNext"), bar = $("#rvBar");
@@ -332,29 +395,25 @@ const BOOKING = {
     if (st) addEventListener("scroll", () => st.style.setProperty("--rot", (scrollY * -.18).toFixed(1) + "deg"), { passive: true });
   }
 
-  // Burbujas: los ojos del diente siguen al dedo o al cursor
+  // Burbujas: las burbujas se mueven con el dedo o el cursor, cada una a su profundidad
   if (SKIN === "C" && !reduce) {
-    const eyes = $$(".pupil");
-    const mascot = $(".mascot");
-    if (eyes.length && mascot) {
-      addEventListener("pointermove", (e) => {
-        const r = mascot.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260) * 4;
-        eyes.forEach(p => p.style.transform = `translate(${(dx / d * k).toFixed(2)}px, ${(dy / d * k).toFixed(2)}px)`);
-      }, { passive: true });
-    }
+    const box = $(".bubbles");
+    if (box) addEventListener("pointermove", (e) => {
+      box.style.setProperty("--mx", ((e.clientX / innerWidth - .5) * 2).toFixed(3));
+      box.style.setProperty("--my", ((e.clientY / innerHeight - .5) * 2).toFixed(3));
+    }, { passive: true });
   }
 
   // Consultorio: estado de hoy según el horario real de la reserva
-  if (SKIN === "D") {
+  if (SKIN === "D" || SKIN === "E") {
     const el = $("#todayState");
     if (el) {
       const now = new Date(), rs = BOOKING.hours[now.getDay()], h = now.getHours() + now.getMinutes() / 60;
       const f = (v) => { const hh = Math.floor(v), mm = Math.round((v - hh) * 60); return `${((hh + 11) % 12) + 1}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${hh < 12 ? "a. m." : "p. m."}`; };
       const open = rs && rs.find(([a, b]) => h >= a && h < b);
       el.textContent = open ? `Abierto ahora, hasta las ${f(open[1])}` : rs && rs.find(([a]) => h < a) ? `Hoy abren a las ${f(rs.find(([a]) => h < a)[0])}` : "Cerrado por hoy";
-      el.dataset.open = open ? "1" : "0";
+      el.dataset.open = open ? "1" : "0"; if (el.parentElement) el.parentElement.dataset.open = el.dataset.open;
+      $$(".days li").forEach(li => li.classList.toggle("today", +li.dataset.dow === now.getDay()));
     }
   }
 

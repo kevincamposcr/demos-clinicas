@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#ebf0f0">
 <!-- Propuesta de diseño: no indexar hasta que el negocio la apruebe -->
 <meta name="robots" content="noindex, nofollow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "OrtoMedical Belén", "address": {"@type": "PostalAddress", "streetAddress": "250 m oeste de Grupo Mutual, San Antonio de Belén, Heredia", "addressLocality": "San Antonio de Belén, Heredia", "addressCountry": "CR"}, "geo": {"@type": "GeoCoordinates", "latitude": 9.97837, "longitude": -84.18968}, "telephone": "+50688252233", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "08:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "08:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "08:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"}]}</script>
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -16,12 +17,16 @@
 </head>
 <body data-skin="F">
 
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-in"><b class="cu-name">OrtoMedical Belén</b><span class="cu-sub">Dra. Yolanda Pérez Mariscal</span><i class="cu-line"></i></div></div>
+<i class="progress" id="progress" aria-hidden="true"></i>
+
 <header class="nav" id="nav">
   <a class="brand" href="#inicio" aria-label="OrtoMedical Belén, inicio">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tooth"/></svg>
     <span class="brand-text"><b>OrtoMedical Belén</b><small>Dra. Yolanda Pérez Mariscal</small></span>
   </a>
   <nav class="nav-links" aria-label="Principal"><a href="#resenas">Reseñas</a><a href="#visita">Primera visita</a><a href="#servicios">Servicios</a><a href="#contacto">Horario</a></nav>
+  <p class="nav-open" id="navOpen" hidden data-on="0"><i aria-hidden="true"></i><span></span></p>
   <a class="btn btn-sm nav-cta" href="#cita">Agendar</a>
 </header>
 
@@ -76,6 +81,13 @@
     <p class="lead rise">Lo que más repiten sus pacientes: muy amable, trato paciente y muy profesional.</p>
     <a class="btn btn-sky rise" href="#cita">Agendar mi cita</a></div>
   <figure class="portrait rise" data-slot><figcaption class="co-cap"><i aria-hidden="true"></i><span>Dra. Yolanda Pérez Mariscal</span></figcaption></figure>
+</div></section>
+
+<section class="faq" id="preguntas"><div class="wrap faq-grid">
+  <div class="faq-head"><h2 class="split">Preguntas frecuentes.</h2>
+    <p class="lead rise">Lo que más se consulta antes de agendar. Si te queda una duda, escribinos y te respondemos.</p>
+    <p class="fine rise">Respuestas de ejemplo; se ajustan con lo que confirme la clínica.</p></div>
+  <div class="faq-list rise"><details name="faq" open><summary><span>¿Cómo reservo mi cita?</span></summary><div class="faq-a"><p>Desde esta misma página: escogés el servicio, el día y la hora, dejás tu nombre y teléfono, y la cita queda registrada al instante. También podés escribir por WhatsApp.</p></div></details><details name="faq"><summary><span>¿Cuál es el horario de atención?</span></summary><div class="faq-a"><p>Lunes a viernes 8:00 a. m. – 6:30 p. m. Sábado 8:00 a. m. – 12:00 p. m. Domingo cerrado.</p></div></details><details name="faq"><summary><span>¿Dónde están ubicados?</span></summary><div class="faq-a"><p>250 m oeste de Grupo Mutual, San Antonio de Belén, Heredia. En la sección de contacto podés abrir la ruta en Google Maps o en Waze.</p></div></details><details name="faq"><summary><span>¿Cada cuánto conviene una limpieza?</span></summary><div class="faq-a"><p>En general se recomienda una valoración y limpieza cada seis meses, aunque el intervalo ideal lo define el profesional según cada paciente.</p></div></details><details name="faq"><summary><span>¿Qué hago si me duele una muela?</span></summary><div class="faq-a"><p>Elegí «Dolor o urgencia» al reservar y contanos qué sentís, o escribí por WhatsApp para que la clínica te indique cómo seguir.</p></div></details></div>
 </div></section>
 
 <!-- ============ AGENDAR EN LÍNEA ============ -->
@@ -161,9 +173,9 @@
   <div class="contact-copy"><h2 class="split">Te esperamos en San Antonio de Belén.</h2>
     <dl class="info">
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Dónde</dt><dd>250 m oeste de Grupo Mutual, San Antonio de Belén, Heredia<br><a href="https://www.google.com/maps/search/?api=1&amp;query=9.97837,-84.18968" target="_blank" rel="noopener">Abrir en Google Maps</a> · <a href="https://waze.com/ul?ll=9.97837,-84.18968&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a></dd></div>
-      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span><i>Lunes a viernes</i> 8:00 a. m. – 6:30 p. m.</span>
-            <span><i>Sábado</i> 8:00 a. m. – 12:00 p. m.</span>
-            <span><i>Domingo</i> Cerrado</span></dd></div>
+      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span data-days="1,2,3,4,5"><i>Lunes a viernes</i> 8:00 a. m. – 6:30 p. m.</span>
+            <span data-days="6"><i>Sábado</i> 8:00 a. m. – 12:00 p. m.</span>
+            <span data-days="0"><i>Domingo</i> Cerrado</span></dd></div>
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Teléfono</dt><dd><a href="tel:+50688252233">8825 2233</a></dd></div>
     </dl>
     <div class="cta-row rise"><a class="btn btn-sky" href="#cita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agendar en línea</a>
@@ -180,6 +192,11 @@
     <p class="note">Propuesta de diseño preparada para esta clínica. No es su sitio oficial.</p>
   </div>
 </footer>
+
+<div class="dock" id="dock">
+  <a class="btn dock-a" href="#cita">Agendar cita</a>
+  <a class="dock-w" data-wa="Hola, quiero agendar una cita en OrtoMedical Belén." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
 
 <a class="wa-float" data-wa="Hola, quiero agendar una cita en OrtoMedical Belén." href="#" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>

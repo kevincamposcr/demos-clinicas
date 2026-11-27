@@ -9,3 +9,9 @@ Para agregar fotos reales (con permiso de la clínica), guardarlas dentro de la 
 ## Estilos
 
 Cada clínica tiene su propia identidad: seis estilos de diseño distintos (revista, póster, burbujas, consultorio, jardín y plano) combinados con una paleta propia. Los colores de las clínicas con página social verificada parten de su marca; el resto son propuestas.
+
+## Movimiento e interacción
+
+Cada página incluye: entrada animada con el nombre de la clínica (una vez por visita, se omite con movimiento reducido), barra de progreso de lectura, estado "Abierto ahora" calculado en vivo con el horario de la clínica, horario de hoy resaltado, contador de calificación, botones magnéticos, preguntas frecuentes con acordeón animado, barra fija de acción en celular (Agendar + WhatsApp), encabezados que suben palabra por palabra y un momento de movimiento propio de cada estilo. Los datos estructurados (schema Dentist) ya vienen en el código para cuando se publique con dominio propio.
+
+Las preguntas frecuentes son de ejemplo y se ajustan con lo que confirme cada clínica.

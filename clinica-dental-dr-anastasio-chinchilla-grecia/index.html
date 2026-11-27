@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#f1f3f1">
 <!-- Propuesta de diseño: no indexar hasta que el negocio la apruebe -->
 <meta name="robots" content="noindex, nofollow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "Clínica Dental Dr. Anastasio Chinchilla", "address": {"@type": "PostalAddress", "streetAddress": "Ruta 118, Latino, Grecia, Alajuela", "addressLocality": "Grecia, Alajuela", "addressCountry": "CR"}, "geo": {"@type": "GeoCoordinates", "latitude": 10.07968, "longitude": -84.31767}, "telephone": "+50624443006", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "14:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "14:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "14:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "14:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "14:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "12:00"}]}</script>
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -16,12 +17,16 @@
 </head>
 <body data-skin="B">
 
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-in"><b class="cu-name">Clínica Dental Dr. Anastasio Chinchilla</b><span class="cu-sub">Grecia, Alajuela</span><i class="cu-line"></i></div></div>
+<i class="progress" id="progress" aria-hidden="true"></i>
+
 <header class="nav" id="nav">
   <a class="brand" href="#inicio" aria-label="Clínica Dental Dr. Anastasio Chinchilla, inicio">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tooth"/></svg>
     <span class="brand-text"><b>Clínica Dental Dr. Anastasio Chinchilla</b><small>Grecia, Alajuela</small></span>
   </a>
   <nav class="nav-links" aria-label="Principal"><a href="#resenas">Reseñas</a><a href="#visita">Primera visita</a><a href="#servicios">Servicios</a><a href="#contacto">Horario</a></nav>
+  <p class="nav-open" id="navOpen" hidden data-on="0"><i aria-hidden="true"></i><span></span></p>
   <a class="btn btn-sm nav-cta" href="#cita">Agendar</a>
 </header>
 
@@ -29,14 +34,14 @@
 <section class="hero on-dark" id="inicio" aria-label="Inicio"><div class="stage" id="stage">
   <h1 class="split"><span class="ln ln-a">Salud oral</span> <span class="ln ln-b"><mark>sin prisa</mark><span class="dot">.</span></span></h1>
   <div class="hero-side">
-    <div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><polygon class="sb" points="118.0,60.0 107.3,68.3 114.5,79.8 101.6,84.0 104.4,97.3 90.9,96.8 89.0,110.2 76.4,105.1 70.1,117.1 60.0,108.0 49.9,117.1 43.6,105.1 31.0,110.2 29.1,96.8 15.6,97.3 18.4,84.0 5.5,79.8 12.7,68.3 2.0,60.0 12.7,51.7 5.5,40.2 18.4,36.0 15.6,22.7 29.1,23.2 31.0,9.8 43.6,14.9 49.9,2.9 60.0,12.0 70.1,2.9 76.4,14.9 89.0,9.8 90.9,23.2 104.4,22.7 101.6,36.0 114.5,40.2 107.3,51.7"/><g class="st-ring"><path id="rtB" fill="none" d="M60,60 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/><text><textPath href="#rtB" textLength="222" lengthAdjust="spacing">5.0 en Google · 8 reseñas · </textPath></text></g><g transform="translate(60 60) scale(1.7) translate(-12 -12)"><path class="st-t" d="M12.00 4.70C11.15 3.49 9.20 3.00 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.30C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12.00 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.30C17.47 7.86 17.72 5.19 16.13 3.97C14.80 3.00 12.85 3.49 12.00 4.70Z"/></g></svg></div>
+    <div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><polygon class="sb" points="118.0,60.0 107.3,68.3 114.5,79.8 101.6,84.0 104.4,97.3 90.9,96.8 89.0,110.2 76.4,105.1 70.1,117.1 60.0,108.0 49.9,117.1 43.6,105.1 31.0,110.2 29.1,96.8 15.6,97.3 18.4,84.0 5.5,79.8 12.7,68.3 2.0,60.0 12.7,51.7 5.5,40.2 18.4,36.0 15.6,22.7 29.1,23.2 31.0,9.8 43.6,14.9 49.9,2.9 60.0,12.0 70.1,2.9 76.4,14.9 89.0,9.8 90.9,23.2 104.4,22.7 101.6,36.0 114.5,40.2 107.3,51.7"/><g class="st-ring"><path id="rtB" fill="none" d="M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/><text><textPath href="#rtB" textLength="247" lengthAdjust="spacing">en Google · 8 reseñas · </textPath></text></g><text class="st-n" data-count="5.0" x="60" y="71" text-anchor="middle">5.0</text></svg></div>
     <p class="lead">Odontología en Grecia que atiende urgencias, con un doctor que también habla inglés.</p>
     <a class="btn btn-lg" href="#cita">Agendar mi cita</a>
     <div class="who" hidden><span class="who-photo" data-slot></span><span><b>Dr. Anastasio Chinchilla</b><small>Grecia, Alajuela</small></span></div>
     <div class="open"><p class="open-label" id="openLabel">Próximas horas libres</p><ul id="heroSlots" aria-labelledby="openLabel"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul></div>
   </div>
-  <svg class="giant" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12.00 4.70C11.15 3.49 9.20 3.00 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.30C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12.00 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.30C17.47 7.86 17.72 5.19 16.13 3.97C14.80 3.00 12.85 3.49 12.00 4.70Z"/></svg>
-  <div class="hero-foot"><p class="rating"><span class="stars" role="img" aria-label="5.0 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b>5.0</b> en Google · 8 reseñas</span></p></div>
+  <i class="dots" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i>
+  <div class="hero-foot"><p class="rating"><span class="stars" role="img" aria-label="5.0 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b data-count="5.0">5.0</b> en Google · 8 reseñas</span></p></div>
 </div></section>
 
 <section class="ticker" aria-label="Lo que más repiten los pacientes"><div class="ticker-view"><div class="ticker-track"><ul><li>Urgencias sin cita</li><li>Habla inglés</li><li>Precios accesibles</li><li>Trato amable</li><li>Equipo atento</li></ul><ul aria-hidden="true"><li>Urgencias sin cita</li><li>Habla inglés</li><li>Precios accesibles</li><li>Trato amable</li><li>Equipo atento</li></ul></div></div></section>
@@ -72,6 +77,13 @@
     <p class="lead rise">Lo que más repiten sus pacientes: urgencias sin cita, habla inglés y precios accesibles.</p>
     <a class="btn btn-sky rise" href="#cita">Agendar mi cita</a></div>
   <figure class="portrait rise" data-slot><figcaption class="co-cap"><i aria-hidden="true"></i><span>Dr. Anastasio Chinchilla</span></figcaption></figure>
+</div></section>
+
+<section class="faq" id="preguntas"><div class="wrap faq-grid">
+  <div class="faq-head"><h2 class="split">Preguntas frecuentes.</h2>
+    <p class="lead rise">Lo que más se consulta antes de agendar. Si te queda una duda, escribinos y te respondemos.</p>
+    <p class="fine rise">Respuestas de ejemplo; se ajustan con lo que confirme la clínica.</p></div>
+  <div class="faq-list rise"><details name="faq" open><summary><span>¿Cómo reservo mi cita?</span></summary><div class="faq-a"><p>Desde esta misma página: escogés el servicio, el día y la hora, dejás tu nombre y teléfono, y la cita queda registrada al instante. También podés escribir por WhatsApp.</p></div></details><details name="faq"><summary><span>¿Cuál es el horario de atención?</span></summary><div class="faq-a"><p>Lunes a viernes 9:00 a. m. – 12:00 p. m. · 2:00 p. m. – 7:00 p. m. Sábado 9:00 a. m. – 12:00 p. m. Domingo cerrado.</p></div></details><details name="faq"><summary><span>¿Dónde están ubicados?</span></summary><div class="faq-a"><p>Ruta 118, Latino, Grecia, Alajuela. En la sección de contacto podés abrir la ruta en Google Maps o en Waze.</p></div></details><details name="faq"><summary><span>¿Cada cuánto conviene una limpieza?</span></summary><div class="faq-a"><p>En general se recomienda una valoración y limpieza cada seis meses, aunque el intervalo ideal lo define el profesional según cada paciente.</p></div></details><details name="faq"><summary><span>¿Qué hago si me duele una muela?</span></summary><div class="faq-a"><p>Elegí «Dolor o urgencia» al reservar y contanos qué sentís, o escribí por WhatsApp para que la clínica te indique cómo seguir.</p></div></details></div>
 </div></section>
 
 <!-- ============ AGENDAR EN LÍNEA ============ -->
@@ -157,9 +169,9 @@
   <div class="contact-copy"><h2 class="split">Te esperamos en Grecia.</h2>
     <dl class="info">
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Dónde</dt><dd>Ruta 118, Latino, Grecia, Alajuela<br><a href="https://www.google.com/maps/search/?api=1&amp;query=10.07968,-84.31767" target="_blank" rel="noopener">Abrir en Google Maps</a> · <a href="https://waze.com/ul?ll=10.07968,-84.31767&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a></dd></div>
-      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span><i>Lunes a viernes</i> 9:00 a. m. – 12:00 p. m. · 2:00 p. m. – 7:00 p. m.</span>
-            <span><i>Sábado</i> 9:00 a. m. – 12:00 p. m.</span>
-            <span><i>Domingo</i> Cerrado</span></dd></div>
+      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span data-days="1,2,3,4,5"><i>Lunes a viernes</i> 9:00 a. m. – 12:00 p. m. · 2:00 p. m. – 7:00 p. m.</span>
+            <span data-days="6"><i>Sábado</i> 9:00 a. m. – 12:00 p. m.</span>
+            <span data-days="0"><i>Domingo</i> Cerrado</span></dd></div>
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Teléfono</dt><dd><a href="tel:+50624443006">2444 3006</a></dd></div>
     </dl>
     <div class="cta-row rise"><a class="btn btn-sky" href="#cita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agendar en línea</a>
@@ -176,6 +188,11 @@
     <p class="note">Propuesta de diseño preparada para esta clínica. No es su sitio oficial.</p>
   </div>
 </footer>
+
+<div class="dock" id="dock">
+  <a class="btn dock-a" href="#cita">Agendar cita</a>
+  <a class="dock-w" data-wa="Hola, quiero agendar una cita en Clínica Dental Dr. Anastasio Chinchilla." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
 
 <a class="wa-float" data-wa="Hola, quiero agendar una cita en Clínica Dental Dr. Anastasio Chinchilla." href="#" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>

@@ -214,6 +214,58 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky-300);outl
 }
 .reviews .fine{margin-top:1.4rem}
 
+/* ---------- capa dinámica: entrada, progreso, estado en vivo, barra de acción, preguntas ---------- */
+:root{interpolate-size:allow-keywords}
+.curtain{display:none}
+.js .curtain{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--ink);color:var(--white);transition:transform 1s var(--ease)}
+.curtain.out{transform:translateY(-100%)}
+html.intro{overflow:hidden}
+.cu-in{display:grid;gap:.5rem;justify-items:center;text-align:center;padding:0 1.5rem}
+.cu-name{font-family:var(--font-d);font-weight:var(--fw-h);font-size:clamp(2rem,6.4vw,4.2rem);line-height:1;letter-spacing:-.03em;animation:cuUp .9s var(--ease) both}
+.cu-sub{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:650;opacity:.85;animation:cuUp .9s var(--ease) .12s both}
+.cu-line{display:block;position:relative;overflow:hidden;width:min(14rem,50vw);height:2px;margin-top:.9rem;background:rgba(255,255,255,.28)}
+.cu-line::after{content:"";position:absolute;inset:0;background:var(--pop);transform:scaleX(0);transform-origin:0 50%;animation:cuLine 1.05s var(--ease) .15s forwards}
+@keyframes cuUp{from{opacity:0;transform:translateY(45%)}}
+@keyframes cuLine{to{transform:none}}
+.progress{position:fixed;z-index:120;left:0;right:0;top:0;height:3px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+.nav-open{display:none;align-items:center;gap:.5rem;margin:0;font-size:.82rem;font-weight:650;white-space:nowrap;color:var(--muted)}
+.nav-open i{width:.5rem;height:.5rem;border-radius:50%;background:var(--tint300);flex:none}
+.nav-open[data-on="1"]{color:var(--ink)}
+.nav-open[data-on="1"] i{background:#2f9e6f}
+@media (min-width:1180px){.nav-open:not([hidden]){display:inline-flex}}
+.hours span.today{font-weight:750}
+.hours span.today i::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.5rem;border-radius:50%;background:currentColor}
+
+.dock{display:none}
+@media (max-width:760px){
+  .dock{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s var(--ease)}
+  .past-hero .dock{transform:none}
+  .in-book .dock{transform:translateY(110%)}
+  .dock-a{flex:1}
+  .dock-w{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:var(--r-btn,999px);background:var(--white);color:var(--ink)}
+  .dock-w svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .wa-float{display:none}
+}
+
+.faq{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.faq-head{display:grid;gap:1rem;position:sticky;top:6rem}
+.faq-head h2{max-width:12ch}
+.faq-head .lead{color:var(--muted)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem .2rem;font-weight:650;font-size:1.08rem;line-height:1.3;cursor:pointer;list-style:none;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:1.1rem;height:1.1rem;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:transform .45s var(--ease)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq summary:hover{color:var(--acc-ink)}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+.faq-a{padding:0 .2rem 1.3rem;max-width:56ch;color:var(--muted)}
+@media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
+@media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}.progress{display:none}}
+
 /* ============ ESTILO D · CONSULTORIO: limpio y clínico, agenda en la portada, rejillas ordenadas ============ */
 h1,h2{letter-spacing:-.035em;line-height:1}
 h2{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:650}
@@ -324,3 +376,14 @@ h3{font-family:var(--font);font-weight:650}
 }
 @media (max-width:560px){.svc-list{grid-template-columns:1fr}.nav .btn{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.steps::after{transform:scaleX(1)}}
+
+/* capa dinámica · consultorio */
+.curtain{background:var(--ink)}
+.progress{height:2px}
+.faq{background:var(--paper)}
+.faq-list{display:grid;gap:.7rem}
+.faq details{border:1px solid var(--line);border-radius:var(--r-l);background:var(--white);transition:border-color .25s}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq details[open]{border-color:var(--acc)}
+.faq summary{padding:1.1rem 1.3rem}
+.faq-a{padding:0 1.3rem 1.3rem}

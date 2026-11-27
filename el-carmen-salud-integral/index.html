@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#e9ede3">
 <!-- Propuesta de diseño: no indexar hasta que el negocio la apruebe -->
 <meta name="robots" content="noindex, nofollow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "El Carmen Salud Integral", "address": {"@type": "PostalAddress", "streetAddress": "125 m norte de la Iglesia del Carmen, Alajuela", "addressLocality": "El Carmen, Alajuela", "addressCountry": "CR"}, "geo": {"@type": "GeoCoordinates", "latitude": 10.01352, "longitude": -84.21524}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "08:30", "closes": "17:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:30", "closes": "17:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "08:30", "closes": "17:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "08:30", "closes": "17:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "17:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "14:00"}]}</script>
 <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -16,12 +17,16 @@
 </head>
 <body data-skin="E">
 
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-in"><b class="cu-name">El Carmen Salud Integral</b><span class="cu-sub">El Carmen, Alajuela</span><i class="cu-line"></i></div></div>
+<i class="progress" id="progress" aria-hidden="true"></i>
+
 <header class="nav" id="nav">
   <a class="brand" href="#inicio" aria-label="El Carmen Salud Integral, inicio">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tooth"/></svg>
     <span class="brand-text"><b>El Carmen Salud Integral</b><small>El Carmen, Alajuela</small></span>
   </a>
   <nav class="nav-links" aria-label="Principal"><a href="#resenas">Reseñas</a><a href="#visita">Primera visita</a><a href="#servicios">Servicios</a><a href="#contacto">Horario</a></nav>
+  <p class="nav-open" id="navOpen" hidden data-on="0"><i aria-hidden="true"></i><span></span></p>
   <a class="btn btn-sm nav-cta" href="#cita">Agendar</a>
 </header>
 
@@ -33,16 +38,17 @@
     <div class="cta-row"><a class="btn btn-lg" href="#cita">Agendar mi cita</a></div>
     <div class="who" hidden><span class="who-photo" data-slot></span><span><b>El Carmen Salud Integral</b><small>El Carmen, Alajuela</small></span></div>
     <div class="open"><p class="open-label" id="openLabel">Próximas horas libres</p><ul id="heroSlots" aria-labelledby="openLabel"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul></div>
-    <p class="rating"><span class="stars" role="img" aria-label="4.9 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b>4.9</b> en Google · 62 reseñas</span></p>
+    <p class="rating"><span class="stars" role="img" aria-label="4.9 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b data-count="4.9">4.9</b> en Google · 62 reseñas</span></p>
   </div>
-  <figure class="organic reveal" aria-hidden="true">
-    <i class="og-blob"></i>
-    <svg viewBox="0 0 240 280" focusable="false">
-      <g class="leaf l1"><path d="M40 250C20 200 40 150 90 120C100 170 80 220 40 250Z"/><path d="M40 250C55 200 70 160 90 120"/></g>
-      <g class="leaf l2"><path d="M205 240C225 190 205 140 160 112C148 160 165 205 205 240Z"/><path d="M205 240C190 195 175 155 160 112"/></g>
-      <g transform="translate(120 142) scale(6.4) translate(-12 -12)"><path class="og-t" pathLength="1" d="M12.00 4.70C11.15 3.49 9.20 3.00 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.30C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12.00 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.30C17.47 7.86 17.72 5.19 16.13 3.97C14.80 3.00 12.85 3.49 12.00 4.70Z"/></g>
-    </svg>
-    <p class="og-note"><b>Atienden urgencias</b><span>Incluso en fechas de mucho trabajo</span></p>
+  <figure class="garden reveal">
+    <i class="og-blob" aria-hidden="true"></i>
+    <svg class="branch" viewBox="0 0 240 310" aria-hidden="true" focusable="false"><path class="stem" pathLength="1" d="M22 292C62 214 112 140 206 36"/><g transform="translate(36.9 264.0) rotate(-113.0)"><g class="lf" style="--i:0"><path d="M0 0C11.5 -13.8 32.2 -13.8 46.0 0C32.2 13.8 11.5 13.8 0 0Z"/><path class="vn" d="M0 0L39.1 0"/></g></g><g transform="translate(53.0 236.1) rotate(-7.1)"><g class="lf" style="--i:1"><path d="M0 0C10.8 -13.0 30.4 -13.0 43.4 0C30.4 13.0 10.8 13.0 0 0Z"/><path class="vn" d="M0 0L36.9 0"/></g></g><g transform="translate(70.7 207.7) rotate(-109.0)"><g class="lf" style="--i:2"><path d="M0 0C10.2 -12.2 28.6 -12.2 40.8 0C28.6 12.2 10.2 12.2 0 0Z"/><path class="vn" d="M0 0L34.7 0"/></g></g><g transform="translate(90.3 178.7) rotate(-3.0)"><g class="lf" style="--i:3"><path d="M0 0C9.6 -11.5 26.7 -11.5 38.2 0C26.7 11.5 9.6 11.5 0 0Z"/><path class="vn" d="M0 0L32.5 0"/></g></g><g transform="translate(112.1 148.6) rotate(-105.1)"><g class="lf" style="--i:4"><path d="M0 0C8.9 -10.7 24.9 -10.7 35.6 0C24.9 10.7 8.9 10.7 0 0Z"/><path class="vn" d="M0 0L30.3 0"/></g></g><g transform="translate(136.6 117.1) rotate(0.7)"><g class="lf" style="--i:5"><path d="M0 0C8.2 -9.9 23.1 -9.9 33.0 0C23.1 9.9 8.2 9.9 0 0Z"/><path class="vn" d="M0 0L28.1 0"/></g></g><g transform="translate(164.1 83.8) rotate(-101.7)"><g class="lf" style="--i:6"><path d="M0 0C7.6 -9.1 21.3 -9.1 30.4 0C21.3 9.1 7.6 9.1 0 0Z"/><path class="vn" d="M0 0L25.8 0"/></g></g><g transform="translate(192.2 51.4) rotate(3.6)"><g class="lf" style="--i:7"><path d="M0 0C7.0 -8.3 19.5 -8.3 27.8 0C19.5 8.3 7.0 8.3 0 0Z"/><path class="vn" d="M0 0L23.6 0"/></g></g></svg>
+    <div class="week">
+      <p class="wk-k">Tu semana en El Carmen Salud Integral</p>
+      <ol class="days"><li data-dow="1" class="on" aria-label="Lunes: abierto"><span aria-hidden="true">L</span></li><li data-dow="2" class="on" aria-label="Martes: abierto"><span aria-hidden="true">K</span></li><li data-dow="3" class="on" aria-label="Miércoles: abierto"><span aria-hidden="true">M</span></li><li data-dow="4" class="on" aria-label="Jueves: abierto"><span aria-hidden="true">J</span></li><li data-dow="5" class="on" aria-label="Viernes: abierto"><span aria-hidden="true">V</span></li><li data-dow="6" class="on" aria-label="Sábado: abierto"><span aria-hidden="true">S</span></li><li data-dow="0" class="" aria-label="Domingo: cerrado"><span aria-hidden="true">D</span></li></ol>
+      <p class="wk-state"><i aria-hidden="true"></i><span id="todayState">Agenda en línea</span></p>
+      <a class="wk-link" href="#contacto">Ver horario completo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
   </figure>
 </div></section>
 
@@ -77,6 +83,13 @@
     <p class="lead rise">Lo que más repiten sus pacientes: trato cordial, te escuchan y atención de urgencias.</p>
     <a class="btn btn-sky rise" href="#cita">Agendar mi cita</a></div>
   <figure class="portrait rise" data-slot><figcaption class="co-cap"><i aria-hidden="true"></i><span>El Carmen Salud Integral</span></figcaption></figure>
+</div></section>
+
+<section class="faq" id="preguntas"><div class="wrap faq-grid">
+  <div class="faq-head"><h2 class="split">Preguntas frecuentes.</h2>
+    <p class="lead rise">Lo que más se consulta antes de agendar. Si te queda una duda, escribinos y te respondemos.</p>
+    <p class="fine rise">Respuestas de ejemplo; se ajustan con lo que confirme la clínica.</p></div>
+  <div class="faq-list rise"><details name="faq" open><summary><span>¿Cómo reservo mi cita?</span></summary><div class="faq-a"><p>Desde esta misma página: escogés el servicio, el día y la hora, dejás tu nombre y teléfono, y la cita queda registrada al instante. También podés escribir por WhatsApp.</p></div></details><details name="faq"><summary><span>¿Cuál es el horario de atención?</span></summary><div class="faq-a"><p>Lunes a viernes 8:30 a. m. – 5:30 p. m. Sábado 8:30 a. m. – 2:00 p. m. Domingo cerrado.</p></div></details><details name="faq"><summary><span>¿Dónde están ubicados?</span></summary><div class="faq-a"><p>125 m norte de la Iglesia del Carmen, Alajuela. En la sección de contacto podés abrir la ruta en Google Maps o en Waze.</p></div></details><details name="faq"><summary><span>¿Cada cuánto conviene una limpieza?</span></summary><div class="faq-a"><p>En general se recomienda una valoración y limpieza cada seis meses, aunque el intervalo ideal lo define el profesional según cada paciente.</p></div></details><details name="faq"><summary><span>¿Atienden niños?</span></summary><div class="faq-a"><p>Sí, hay un servicio de odontología para niños, pensado para que la primera visita sea tranquila y sin miedo.</p></div></details><details name="faq"><summary><span>¿Qué hago si me duele una muela?</span></summary><div class="faq-a"><p>Elegí «Dolor o urgencia» al reservar y contanos qué sentís, o escribí por WhatsApp para que la clínica te indique cómo seguir.</p></div></details></div>
 </div></section>
 
 <!-- ============ AGENDAR EN LÍNEA ============ -->
@@ -162,9 +175,9 @@
   <div class="contact-copy"><h2 class="split">Te esperamos en El Carmen.</h2>
     <dl class="info">
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Dónde</dt><dd>125 m norte de la Iglesia del Carmen, Alajuela<br><a href="https://www.google.com/maps/search/?api=1&amp;query=10.01352,-84.21524" target="_blank" rel="noopener">Abrir en Google Maps</a> · <a href="https://waze.com/ul?ll=10.01352,-84.21524&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a></dd></div>
-      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span><i>Lunes a viernes</i> 8:30 a. m. – 5:30 p. m.</span>
-            <span><i>Sábado</i> 8:30 a. m. – 2:00 p. m.</span>
-            <span><i>Domingo</i> Cerrado</span></dd></div>
+      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span data-days="1,2,3,4,5"><i>Lunes a viernes</i> 8:30 a. m. – 5:30 p. m.</span>
+            <span data-days="6"><i>Sábado</i> 8:30 a. m. – 2:00 p. m.</span>
+            <span data-days="0"><i>Domingo</i> Cerrado</span></dd></div>
       
     </dl>
     <div class="cta-row rise"><a class="btn btn-sky" href="#cita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agendar en línea</a>
@@ -181,6 +194,11 @@
     <p class="note">Propuesta de diseño preparada para esta clínica. No es su sitio oficial.</p>
   </div>
 </footer>
+
+<div class="dock" id="dock">
+  <a class="btn dock-a" href="#cita">Agendar cita</a>
+  <a class="dock-w" data-wa="Hola, quiero agendar una cita en El Carmen Salud Integral." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
 
 <a class="wa-float" data-wa="Hola, quiero agendar una cita en El Carmen Salud Integral." href="#" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>

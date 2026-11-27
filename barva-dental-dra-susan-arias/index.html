@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#e9f0eb">
 <!-- Propuesta de diseño: no indexar hasta que el negocio la apruebe -->
 <meta name="robots" content="noindex, nofollow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "Barva Dental", "address": {"@type": "PostalAddress", "streetAddress": "300 m norte de la Municipalidad de Barva, frente a Distribuidora Casa Juanita, Heredia", "addressLocality": "Barva, Heredia", "addressCountry": "CR"}, "geo": {"@type": "GeoCoordinates", "latitude": 10.02335, "longitude": -84.12474}, "telephone": "+50684106878", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "09:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "20:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "20:30"}]}</script>
 <link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -16,12 +17,16 @@
 </head>
 <body data-skin="A">
 
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-in"><b class="cu-name">Barva Dental</b><span class="cu-sub">Dra. Susan Arias</span><i class="cu-line"></i></div></div>
+<i class="progress" id="progress" aria-hidden="true"></i>
+
 <header class="nav" id="nav">
   <a class="brand" href="#inicio" aria-label="Barva Dental, inicio">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tooth"/></svg>
     <span class="brand-text"><b>Barva Dental</b><small>Dra. Susan Arias</small></span>
   </a>
   <nav class="nav-links" aria-label="Principal"><a href="#resenas">Reseñas</a><a href="#visita">Primera visita</a><a href="#servicios">Servicios</a><a href="#contacto">Horario</a></nav>
+  <p class="nav-open" id="navOpen" hidden data-on="0"><i aria-hidden="true"></i><span></span></p>
   <a class="btn btn-sm nav-cta" href="#cita">Agendar</a>
 </header>
 
@@ -34,16 +39,13 @@
     <div class="who" hidden><span class="who-photo" data-slot></span><span><b>Dra. Susan Arias</b><small>Barva, Heredia</small></span></div>
     <div class="open"><p class="open-label" id="openLabel">Próximas horas libres</p><ul id="heroSlots" aria-labelledby="openLabel"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul></div>
   </div>
-  <figure class="arch reveal" aria-hidden="true">
-    <svg class="arch-art" viewBox="0 0 200 260" focusable="false">
-      <path class="a-o" d="M8 252V100a92 92 0 0 1 184 0V252Z"/><path class="a-i" pathLength="1" d="M24 252V102a76 76 0 0 1 152 0V252"/><path class="a-i2" pathLength="1" d="M40 252V104a60 60 0 0 1 120 0V252"/>
-      <g transform="translate(100 150) scale(5.2) translate(-12 -12)"><path class="a-t" pathLength="1" d="M12.00 4.70C11.15 3.49 9.20 3.00 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.30C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12.00 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.30C17.47 7.86 17.72 5.19 16.13 3.97C14.80 3.00 12.85 3.49 12.00 4.70Z"/></g>
-    </svg>
-    <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><path id="rtA" fill="none" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/><text><textPath href="#rtA" textLength="272" lengthAdjust="spacing">Barva Dental · Barva · Odontología · </textPath></text><g transform="translate(60 60) scale(1.5) translate(-12 -12)"><path d="M12.00 4.70C11.15 3.49 9.20 3.00 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.30C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12.00 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.30C17.47 7.86 17.72 5.19 16.13 3.97C14.80 3.00 12.85 3.49 12.00 4.70Z"/></g></svg>
-    <p class="note-a note-1"><b>Te dan opciones</b><span>Lo cuentan sus pacientes</span></p>
-    <p class="note-a note-2"><b>Precios accesibles</b><span>Adultos y niños</span></p>
-  </figure>
-  <p class="rating"><span class="stars" role="img" aria-label="4.9 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b>4.9</b> en Google · 73 reseñas</span></p>
+  <nav class="contents reveal" aria-label="En esta página">
+    <p class="ct-kicker">En esta página · Barva</p>
+    <ol><li><a href="#resenas"><span class="ct-n">01</span><span class="ct-t">Lo que cuentan los pacientes</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#visita"><span class="ct-n">02</span><span class="ct-t">Tu primera visita</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#servicios"><span class="ct-n">03</span><span class="ct-t">Servicios</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#cita"><span class="ct-n">04</span><span class="ct-t">Agendar en línea</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#contacto"><span class="ct-n">05</span><span class="ct-t">Horario y ubicación</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ol>
+    <p class="ct-foot"><b>Te dan opciones</b><span>Lo cuentan sus pacientes</span></p>
+    <div class="badge" aria-hidden="true"><svg class="ring" viewBox="0 0 120 120"><path id="rtA" fill="none" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/><text><textPath href="#rtA" textLength="272" lengthAdjust="spacing">Barva Dental · Odontología · Barva · </textPath></text></svg><span class="bd-n" data-count="4.9">4.9</span></div>
+  </nav>
+  <p class="rating"><span class="stars" role="img" aria-label="4.9 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b data-count="4.9">4.9</b> en Google · 73 reseñas</span></p>
 </div></section>
 
 <section class="ticker" aria-label="Lo que más repiten los pacientes"><div class="ticker-view"><div class="ticker-track"><ul><li>Te explican las opciones</li><li>Empatía y paciencia</li><li>Precios accesibles</li><li>Atención amable</li><li>Adultos y niños</li></ul><ul aria-hidden="true"><li>Te explican las opciones</li><li>Empatía y paciencia</li><li>Precios accesibles</li><li>Atención amable</li><li>Adultos y niños</li></ul></div></div></section>
@@ -79,6 +81,13 @@
     <p class="lead rise">Lo que más repiten sus pacientes: te explican las opciones, empatía y paciencia y precios accesibles.</p>
     <a class="btn btn-sky rise" href="#cita">Agendar mi cita</a></div>
   <figure class="portrait rise" data-slot><figcaption class="co-cap"><i aria-hidden="true"></i><span>Dra. Susan Arias</span></figcaption></figure>
+</div></section>
+
+<section class="faq" id="preguntas"><div class="wrap faq-grid">
+  <div class="faq-head"><h2 class="split">Preguntas frecuentes.</h2>
+    <p class="lead rise">Lo que más se consulta antes de agendar. Si te queda una duda, escribinos y te respondemos.</p>
+    <p class="fine rise">Respuestas de ejemplo; se ajustan con lo que confirme la clínica.</p></div>
+  <div class="faq-list rise"><details name="faq" open><summary><span>¿Cómo reservo mi cita?</span></summary><div class="faq-a"><p>Desde esta misma página: escogés el servicio, el día y la hora, dejás tu nombre y teléfono, y la cita queda registrada al instante. También podés escribir por WhatsApp.</p></div></details><details name="faq"><summary><span>¿Cuál es el horario de atención?</span></summary><div class="faq-a"><p>Lunes a jueves 9:00 a. m. – 6:30 p. m. Viernes a sábado 9:00 a. m. – 8:30 p. m. Domingo cerrado.</p></div></details><details name="faq"><summary><span>¿Dónde están ubicados?</span></summary><div class="faq-a"><p>300 m norte de la Municipalidad de Barva, frente a Distribuidora Casa Juanita, Heredia. En la sección de contacto podés abrir la ruta en Google Maps o en Waze.</p></div></details><details name="faq"><summary><span>¿Cada cuánto conviene una limpieza?</span></summary><div class="faq-a"><p>En general se recomienda una valoración y limpieza cada seis meses, aunque el intervalo ideal lo define el profesional según cada paciente.</p></div></details><details name="faq"><summary><span>¿Atienden niños?</span></summary><div class="faq-a"><p>Sí, hay un servicio de odontología para niños, pensado para que la primera visita sea tranquila y sin miedo.</p></div></details><details name="faq"><summary><span>¿Qué hago si me duele una muela?</span></summary><div class="faq-a"><p>Elegí «Dolor o urgencia» al reservar y contanos qué sentís, o escribí por WhatsApp para que la clínica te indique cómo seguir.</p></div></details></div>
 </div></section>
 
 <!-- ============ AGENDAR EN LÍNEA ============ -->
@@ -164,9 +173,9 @@
   <div class="contact-copy"><h2 class="split">Te esperamos en Barva.</h2>
     <dl class="info">
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Dónde</dt><dd>300 m norte de la Municipalidad de Barva, frente a Distribuidora Casa Juanita, Heredia<br><a href="https://www.google.com/maps/search/?api=1&amp;query=10.02335,-84.12474" target="_blank" rel="noopener">Abrir en Google Maps</a> · <a href="https://waze.com/ul?ll=10.02335,-84.12474&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a></dd></div>
-      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span><i>Lunes a jueves</i> 9:00 a. m. – 6:30 p. m.</span>
-            <span><i>Viernes a sábado</i> 9:00 a. m. – 8:30 p. m.</span>
-            <span><i>Domingo</i> Cerrado</span></dd></div>
+      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span data-days="1,2,3,4"><i>Lunes a jueves</i> 9:00 a. m. – 6:30 p. m.</span>
+            <span data-days="5,6"><i>Viernes a sábado</i> 9:00 a. m. – 8:30 p. m.</span>
+            <span data-days="0"><i>Domingo</i> Cerrado</span></dd></div>
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Teléfono</dt><dd><a href="tel:+50684106878">8410 6878</a></dd></div>
     </dl>
     <div class="cta-row rise"><a class="btn btn-sky" href="#cita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agendar en línea</a>
@@ -183,6 +192,11 @@
     <p class="note">Propuesta de diseño preparada para esta clínica. No es su sitio oficial.</p>
   </div>
 </footer>
+
+<div class="dock" id="dock">
+  <a class="btn dock-a" href="#cita">Agendar cita</a>
+  <a class="dock-w" data-wa="Hola, quiero agendar una cita en Barva Dental." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
 
 <a class="wa-float" data-wa="Hola, quiero agendar una cita en Barva Dental." href="#" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>

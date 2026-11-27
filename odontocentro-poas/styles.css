@@ -216,6 +216,58 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky-300);outl
 }
 .reviews .fine{margin-top:1.4rem}
 
+/* ---------- capa dinámica: entrada, progreso, estado en vivo, barra de acción, preguntas ---------- */
+:root{interpolate-size:allow-keywords}
+.curtain{display:none}
+.js .curtain{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--ink);color:var(--white);transition:transform 1s var(--ease)}
+.curtain.out{transform:translateY(-100%)}
+html.intro{overflow:hidden}
+.cu-in{display:grid;gap:.5rem;justify-items:center;text-align:center;padding:0 1.5rem}
+.cu-name{font-family:var(--font-d);font-weight:var(--fw-h);font-size:clamp(2rem,6.4vw,4.2rem);line-height:1;letter-spacing:-.03em;animation:cuUp .9s var(--ease) both}
+.cu-sub{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:650;opacity:.85;animation:cuUp .9s var(--ease) .12s both}
+.cu-line{display:block;position:relative;overflow:hidden;width:min(14rem,50vw);height:2px;margin-top:.9rem;background:rgba(255,255,255,.28)}
+.cu-line::after{content:"";position:absolute;inset:0;background:var(--pop);transform:scaleX(0);transform-origin:0 50%;animation:cuLine 1.05s var(--ease) .15s forwards}
+@keyframes cuUp{from{opacity:0;transform:translateY(45%)}}
+@keyframes cuLine{to{transform:none}}
+.progress{position:fixed;z-index:120;left:0;right:0;top:0;height:3px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+.nav-open{display:none;align-items:center;gap:.5rem;margin:0;font-size:.82rem;font-weight:650;white-space:nowrap;color:var(--muted)}
+.nav-open i{width:.5rem;height:.5rem;border-radius:50%;background:var(--tint300);flex:none}
+.nav-open[data-on="1"]{color:var(--ink)}
+.nav-open[data-on="1"] i{background:#2f9e6f}
+@media (min-width:1180px){.nav-open:not([hidden]){display:inline-flex}}
+.hours span.today{font-weight:750}
+.hours span.today i::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.5rem;border-radius:50%;background:currentColor}
+
+.dock{display:none}
+@media (max-width:760px){
+  .dock{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s var(--ease)}
+  .past-hero .dock{transform:none}
+  .in-book .dock{transform:translateY(110%)}
+  .dock-a{flex:1}
+  .dock-w{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:var(--r-btn,999px);background:var(--white);color:var(--ink)}
+  .dock-w svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .wa-float{display:none}
+}
+
+.faq{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.faq-head{display:grid;gap:1rem;position:sticky;top:6rem}
+.faq-head h2{max-width:12ch}
+.faq-head .lead{color:var(--muted)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem .2rem;font-weight:650;font-size:1.08rem;line-height:1.3;cursor:pointer;list-style:none;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:1.1rem;height:1.1rem;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:transform .45s var(--ease)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq summary:hover{color:var(--acc-ink)}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+.faq-a{padding:0 .2rem 1.3rem;max-width:56ch;color:var(--muted)}
+@media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
+@media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}.progress{display:none}}
+
 /* ============ ESTILO E · JARDÍN: cálido y orgánico, serif suave, una reseña a la vez ============ */
 body{letter-spacing:.003em}
 h1,h2,h3{font-variation-settings:"opsz" 72;letter-spacing:-.018em}
@@ -248,20 +300,32 @@ h3{font-family:var(--font);font-weight:650;letter-spacing:0}
 .hero .open{padding:1.1rem 1.3rem 1.3rem;border-radius:var(--r-l);background:var(--white);box-shadow:0 22px 40px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
 .hero #heroSlots button{border-color:var(--tint300);background:var(--tint50)}
 .hero #heroSlots button:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.organic{position:relative;justify-self:center;width:min(100%,27rem);aspect-ratio:240/280}
-.organic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.og-blob{position:absolute;inset:6% 0 0 4%;background:var(--tint100);border-radius:62% 38% 46% 54% / 54% 46% 54% 46%;animation:sway 16s ease-in-out infinite alternate}
+.garden{position:relative;justify-self:center;width:min(100%,27rem);aspect-ratio:4/5}
+.og-blob{position:absolute;inset:4% 0 0 3%;background:var(--tint100);border-radius:62% 38% 46% 54% / 54% 46% 54% 46%;animation:sway 16s ease-in-out infinite alternate}
 @keyframes sway{to{border-radius:44% 56% 58% 42% / 46% 58% 42% 54%;transform:rotate(6deg) scale(1.03)}}
-.leaf path:first-child{fill:var(--acc);opacity:.88}
-.leaf path:last-child{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round}
-.leaf{transform-origin:50% 100%;animation:leaf 7s ease-in-out infinite alternate}
-.l2{animation-delay:-3s}
-@keyframes leaf{to{transform:rotate(4deg)}}
-.og-t{fill:var(--white);stroke:var(--ink);stroke-width:.3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.js .organic.in .og-t{animation:draw 2.4s var(--ease) .4s forwards}
+.branch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stem{fill:none;stroke:var(--acc-ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.lf{transform-box:fill-box;transform-origin:0 50%}
+.lf path:first-child{fill:var(--acc);opacity:.9}
+.lf .vn{fill:none;stroke:var(--paper);stroke-width:1.2;stroke-linecap:round}
+.js .garden:not(.in) .lf{transform:scale(0)}
+.js .garden.in .stem{animation:draw 2.2s var(--ease) .2s forwards}
+.js .garden.in .lf{animation:grow .9s cubic-bezier(.34,1.56,.64,1) calc(.5s + var(--i) * 170ms) backwards,sway2 7s ease-in-out calc(2s + var(--i) * 300ms) infinite alternate}
 @keyframes draw{to{stroke-dashoffset:0}}
-.og-note{position:absolute;left:-1.5rem;bottom:8%;display:grid;gap:.1rem;max-width:12rem;padding:.8rem 1.1rem;border-radius:var(--r-l);background:var(--white);box-shadow:0 14px 26px -18px color-mix(in srgb,var(--ink) 55%,transparent);font-size:.83rem;color:var(--muted)}
-.og-note b{font-family:var(--font-d);font-style:italic;font-weight:500;font-size:1.05rem;color:var(--ink)}
+@keyframes grow{from{transform:scale(0)}}
+@keyframes sway2{to{transform:rotate(5deg)}}
+.week{position:absolute;left:7%;right:7%;bottom:9%;display:grid;gap:.8rem;padding:1.3rem 1.3rem 1.2rem;border-radius:2rem 2rem 2rem .7rem;background:var(--white);box-shadow:0 26px 40px -28px color-mix(in srgb,var(--ink) 55%,transparent)}
+.wk-k{font-family:var(--font-d);font-size:1.2rem;font-weight:520;line-height:1.1;letter-spacing:-.012em}
+.days{display:flex;gap:.35rem}
+.days li{flex:1 1 0;min-width:0;display:grid;place-items:center;aspect-ratio:1;max-width:2.7rem;border-radius:50% 46% 54% 48%;border:1.5px solid var(--tint300);color:var(--muted);font-weight:700;font-size:.85rem;transition:transform .3s var(--ease)}
+.days li:nth-child(even){border-radius:46% 54% 48% 52%}
+.days li.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.days li.today{outline:2px solid var(--ink);outline-offset:2px;transform:translateY(-3px)}
+.wk-state{display:flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:650;color:var(--muted)}
+.wk-state i{width:.55rem;height:.55rem;border-radius:50%;background:var(--acc-big);flex:none}
+.wk-state[data-open="0"] i{background:var(--tint300)}
+.wk-link{display:inline-flex;align-items:center;gap:.4rem;justify-self:start;font-weight:650;color:var(--acc-ink);text-decoration:none}
+.wk-link:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* primera visita: tres piedras */
 .visit{padding:clamp(4rem,9vw,8rem) 0;background:var(--tint100);border-radius:var(--r-l) var(--r-l) 0 0}
@@ -326,11 +390,22 @@ h3{font-family:var(--font);font-weight:650;letter-spacing:0}
 
 @media (max-width:900px){
   .stage{grid-template-columns:1fr}
-  .organic{width:min(80%,19rem);justify-self:start}
-  .og-note{left:auto;right:-1rem}
+  .garden{width:min(100%,22rem);justify-self:start}
+  .days li{font-size:.78rem}
   .nav-links{display:none}.nav .btn{margin-left:auto}
   .steps{grid-template-columns:1fr}.steps li:nth-child(n){margin-top:0}
   .has-photos .visit-grid{grid-template-columns:1fr}
   .js .wall{min-height:19rem}
 }
-@media (prefers-reduced-motion:reduce){.og-blob,.leaf{animation:none}.og-t{stroke-dashoffset:0;animation:none!important}.js .wc{transition:none}}
+@media (prefers-reduced-motion:reduce){.og-blob,.js .garden.in .lf{animation:none!important}.stem{stroke-dashoffset:0;animation:none!important}.js .garden:not(.in) .lf{transform:none}.js .wc{transition:none}}
+
+/* capa dinámica · jardín */
+.js .curtain{background:var(--tint100);color:var(--ink)}
+.cu-line{background:var(--tint300)}.cu-line::after{background:var(--acc-big)}
+.faq{background:var(--paper)}
+.faq-list{display:grid;gap:.7rem}
+.faq details{border:0;background:var(--tint50);border-radius:2rem 2rem 2rem .7rem}
+.faq details:nth-child(even){border-radius:2rem 2rem .7rem 2rem}
+.faq details:last-child{border:0}
+.faq summary{font-family:var(--font-d);font-weight:500;font-size:1.3rem;padding:1.2rem 1.6rem;letter-spacing:-.012em}
+.faq-a{padding:0 1.6rem 1.4rem}

@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#e8eff6">
 <!-- Propuesta de diseño: no indexar hasta que el negocio la apruebe -->
 <meta name="robots" content="noindex, nofollow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "Belén Dental", "address": {"@type": "PostalAddress", "streetAddress": "Calle Potrerillos, San Antonio de Belén, Heredia", "addressLocality": "San Antonio de Belén, Heredia", "addressCountry": "CR"}, "geo": {"@type": "GeoCoordinates", "latitude": 9.97068, "longitude": -84.1962}, "telephone": "+50644199055", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "16:00"}]}</script>
 <link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -16,33 +17,34 @@
 </head>
 <body data-skin="C">
 
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-in"><b class="cu-name">Belén Dental</b><span class="cu-sub">San Antonio de Belén</span><i class="cu-line"></i></div></div>
+<i class="progress" id="progress" aria-hidden="true"></i>
+
 <header class="nav" id="nav">
   <a class="brand" href="#inicio" aria-label="Belén Dental, inicio">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tooth"/></svg>
     <span class="brand-text"><b>Belén Dental</b><small>San Antonio de Belén</small></span>
   </a>
   <nav class="nav-links" aria-label="Principal"><a href="#resenas">Reseñas</a><a href="#visita">Primera visita</a><a href="#servicios">Servicios</a><a href="#contacto">Horario</a></nav>
+  <p class="nav-open" id="navOpen" hidden data-on="0"><i aria-hidden="true"></i><span></span></p>
   <a class="btn btn-sm nav-cta" href="#cita">Agendar</a>
 </header>
 
 <main>
 <section class="hero" id="inicio" aria-label="Inicio"><div class="stage" id="stage">
   <i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i><i class="blob b3" aria-hidden="true"></i>
-  <svg class="mascot" viewBox="0 0 160 190" aria-hidden="true" focusable="false">
-    <path class="m-body" d="M12.00 4.70C11.15 3.49 9.20 3.00 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.30C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12.00 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.30C17.47 7.86 17.72 5.19 16.13 3.97C14.80 3.00 12.85 3.49 12.00 4.70Z" transform="translate(-4 -2) scale(7)"/>
-    <circle class="m-eye" cx="62" cy="82" r="10"/><circle class="m-eye" cx="98" cy="82" r="10"/>
-    <circle class="pupil" cx="62" cy="83" r="5"/><circle class="pupil" cx="98" cy="83" r="5"/>
-    <circle class="m-cheek" cx="48" cy="102" r="7"/><circle class="m-cheek" cx="112" cy="102" r="7"/>
-    <path class="m-smile" d="M64 104Q80 122 96 104"/>
-  </svg>
   <h1 class="split">Atención <span class="hl">cercana<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8Q27 0 52 8T102 8T152 8T198 8"/></svg></span><span class="dot">.</span></h1>
   <p class="lead">Centro dental en Belén con varios especialistas, rayos X y un trato que va de la recepción al consultorio.</p>
   <div class="cta-row"><a class="btn btn-lg" href="#cita">Agendar mi cita</a></div>
   <div class="who" hidden><span class="who-photo" data-slot></span><span><b>Belén Dental</b><small>San Antonio de Belén, Heredia</small></span></div>
   <div class="open"><p class="open-label" id="openLabel">Próximas horas libres</p><ul id="heroSlots" aria-labelledby="openLabel"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul></div>
-  <p class="bub bub-1"><b>Centro completo</b><span>Incluye rayos X</span></p>
-  <p class="bub bub-2"><b>Anestesia sin dolor</b><span>Lo cuentan sus pacientes</span></p>
-  <p class="rating"><span class="stars" role="img" aria-label="4.9 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b>4.9</b> en Google · 18 reseñas</span></p>
+  <div class="bubbles reveal" role="group" aria-label="Datos de la clínica">
+    <p class="bb bb-rate"><b data-count="4.9">4.9</b><span class="stars" role="img" aria-label="4.9 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><small>18 reseñas en Google</small></p>
+    <p class="bb bb-1"><b>Centro completo</b><small>Incluye rayos X</small></p>
+    <p class="bb bb-2"><b>Anestesia sin dolor</b><small>Lo cuentan sus pacientes</small></p>
+    <p class="bb bb-3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><b>Reservá en línea</b></p>
+  </div>
+  <p class="rating"><span class="stars" role="img" aria-label="4.9 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b data-count="4.9">4.9</b> en Google · 18 reseñas</span></p>
 </div></section>
 
 <section class="ticker" aria-label="Lo que más repiten los pacientes"><div class="ticker-view"><div class="ticker-track"><ul><li>Varios especialistas</li><li>Rayos X en el lugar</li><li>Anestesia sin dolor</li><li>Muy profesionales</li><li>Atención de 10</li></ul><ul aria-hidden="true"><li>Varios especialistas</li><li>Rayos X en el lugar</li><li>Anestesia sin dolor</li><li>Muy profesionales</li><li>Atención de 10</li></ul></div></div></section>
@@ -78,6 +80,13 @@
     <p class="lead rise">Lo que más repiten sus pacientes: varios especialistas, rayos x en el lugar y anestesia sin dolor.</p>
     <a class="btn btn-sky rise" href="#cita">Agendar mi cita</a></div>
   <figure class="portrait rise" data-slot><figcaption class="co-cap"><i aria-hidden="true"></i><span>Belén Dental</span></figcaption></figure>
+</div></section>
+
+<section class="faq" id="preguntas"><div class="wrap faq-grid">
+  <div class="faq-head"><h2 class="split">Preguntas frecuentes.</h2>
+    <p class="lead rise">Lo que más se consulta antes de agendar. Si te queda una duda, escribinos y te respondemos.</p>
+    <p class="fine rise">Respuestas de ejemplo; se ajustan con lo que confirme la clínica.</p></div>
+  <div class="faq-list rise"><details name="faq" open><summary><span>¿Cómo reservo mi cita?</span></summary><div class="faq-a"><p>Desde esta misma página: escogés el servicio, el día y la hora, dejás tu nombre y teléfono, y la cita queda registrada al instante. También podés escribir por WhatsApp.</p></div></details><details name="faq"><summary><span>¿Cuál es el horario de atención?</span></summary><div class="faq-a"><p>Lunes 9:00 a. m. – 6:00 p. m. Martes 8:00 a. m. – 5:00 p. m. Miércoles a jueves 9:00 a. m. – 7:00 p. m. Viernes 9:00 a. m. – 6:00 p. m. Sábado 8:00 a. m. – 4:00 p. m. Domingo cerrado.</p></div></details><details name="faq"><summary><span>¿Dónde están ubicados?</span></summary><div class="faq-a"><p>Calle Potrerillos, San Antonio de Belén, Heredia. En la sección de contacto podés abrir la ruta en Google Maps o en Waze.</p></div></details><details name="faq"><summary><span>¿Cada cuánto conviene una limpieza?</span></summary><div class="faq-a"><p>En general se recomienda una valoración y limpieza cada seis meses, aunque el intervalo ideal lo define el profesional según cada paciente.</p></div></details><details name="faq"><summary><span>¿Qué hago si me duele una muela?</span></summary><div class="faq-a"><p>Elegí «Dolor o urgencia» al reservar y contanos qué sentís, o escribí por WhatsApp para que la clínica te indique cómo seguir.</p></div></details></div>
 </div></section>
 
 <!-- ============ AGENDAR EN LÍNEA ============ -->
@@ -163,12 +172,12 @@
   <div class="contact-copy"><h2 class="split">Te esperamos en San Antonio de Belén.</h2>
     <dl class="info">
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Dónde</dt><dd>Calle Potrerillos, San Antonio de Belén, Heredia<br><a href="https://www.google.com/maps/search/?api=1&amp;query=9.97068,-84.1962" target="_blank" rel="noopener">Abrir en Google Maps</a> · <a href="https://waze.com/ul?ll=9.97068,-84.1962&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a></dd></div>
-      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span><i>Lunes</i> 9:00 a. m. – 6:00 p. m.</span>
-            <span><i>Martes</i> 8:00 a. m. – 5:00 p. m.</span>
-            <span><i>Miércoles a jueves</i> 9:00 a. m. – 7:00 p. m.</span>
-            <span><i>Viernes</i> 9:00 a. m. – 6:00 p. m.</span>
-            <span><i>Sábado</i> 8:00 a. m. – 4:00 p. m.</span>
-            <span><i>Domingo</i> Cerrado</span></dd></div>
+      <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt><dd class="hours"><span data-days="1"><i>Lunes</i> 9:00 a. m. – 6:00 p. m.</span>
+            <span data-days="2"><i>Martes</i> 8:00 a. m. – 5:00 p. m.</span>
+            <span data-days="3,4"><i>Miércoles a jueves</i> 9:00 a. m. – 7:00 p. m.</span>
+            <span data-days="5"><i>Viernes</i> 9:00 a. m. – 6:00 p. m.</span>
+            <span data-days="6"><i>Sábado</i> 8:00 a. m. – 4:00 p. m.</span>
+            <span data-days="0"><i>Domingo</i> Cerrado</span></dd></div>
       <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Teléfono</dt><dd><a href="tel:+50644199055">4419 9055</a></dd></div>
     </dl>
     <div class="cta-row rise"><a class="btn btn-sky" href="#cita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agendar en línea</a>
@@ -185,6 +194,11 @@
     <p class="note">Propuesta de diseño preparada para esta clínica. No es su sitio oficial.</p>
   </div>
 </footer>
+
+<div class="dock" id="dock">
+  <a class="btn dock-a" href="#cita">Agendar cita</a>
+  <a class="dock-w" data-wa="Hola, quiero agendar una cita en Belén Dental." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
 
 <a class="wa-float" data-wa="Hola, quiero agendar una cita en Belén Dental." href="#" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
