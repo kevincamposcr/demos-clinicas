@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Dental Alerce | Odontología en Naranjo, Alajuela</title>
+<meta name="description" content="Odontología en Naranjo con una doctora paciente, puntual y que te explica todo con claridad. Agendá tu cita en línea.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27none%27 stroke=%27%2314194A%27 stroke-width=%271.8%27 stroke-linejoin=%27round%27 d=%27M12 4.7C11.15 3.49 9.2 3 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.3C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.3C17.47 7.86 17.72 5.19 16.13 3.97C14.8 3 12.85 3.49 12 4.7Z%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F8F9FF">
+<!-- Propuesta de diseño: no indexar hasta que el negocio la apruebe -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Clínica Dental Alerce, inicio">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tooth"/></svg>
+    <span class="brand-text"><b>Clínica Dental Alerce</b><small>Naranjo, Alajuela</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#resenas">Reseñas</a>
+    <a href="#visita">Primera visita</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Horario</a>
+  </nav>
+  <a class="btn btn-sm" href="#cita">Agendar</a>
+</header>
+
+<main>
+<!-- ============ HERO: titular gigante en escalera y un diente que se dibuja solo ============ -->
+<section class="hero" id="inicio" aria-label="Inicio">
+  <div class="stage" id="stage">
+    <h1 class="split">
+      <span class="ln ln-a">Sin dolor,</span>
+      <span class="ln ln-b">con calma<span class="dot">.</span></span>
+    </h1>
+
+    <div class="intro">
+      <!-- Foto real de la doctora (img/doctora.jpg): si existe, aparece aquí y en "Conocé a la doctora" -->
+      <div class="who" hidden>
+        <span class="who-photo" data-slot></span>
+        <span><b>Clínica Dental Alerce</b><small>Naranjo, Alajuela</small></span>
+      </div>
+      <p class="lead">Odontología en Naranjo con una doctora paciente, puntual y que te explica todo con claridad.</p>
+      <a class="btn btn-lg" href="#cita">Agendar mi cita</a>
+    </div>
+
+    <div class="open">
+      <p class="open-label" id="openLabel">Próximas horas libres</p>
+      <ul id="heroSlots" aria-labelledby="openLabel"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul>
+    </div>
+
+    <p class="rating"><span class="stars" role="img" aria-label="5.0 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><b>5.0</b> en Google · 22 reseñas</span></p>
+
+    <div class="plate">
+      <svg class="plate-art" viewBox="70 100 260 330" aria-hidden="true" focusable="false">
+        <defs><clipPath id="crown"><rect x="60" y="90" width="280" height="172"/></clipPath></defs>
+        <path class="pl-fill" d="M200 148C186 128 154 120 132 136C106 156 110 200 124 240C136 274 132 326 141 380C147 412 168 420 176 394C185 362 192 336 200 336C208 336 215 362 224 394C232 420 253 412 259 380C268 326 264 274 276 240C290 200 294 156 268 136C246 120 214 128 200 148Z"/>
+        <g clip-path="url(#crown)"><path class="pl-fine d2" pathLength="1" transform="translate(200 250) scale(.88) translate(-200 -250)" d="M200 148C186 128 154 120 132 136C106 156 110 200 124 240C136 274 132 326 141 380C147 412 168 420 176 394C185 362 192 336 200 336C208 336 215 362 224 394C232 420 253 412 259 380C268 326 264 274 276 240C290 200 294 156 268 136C246 120 214 128 200 148Z"/></g>
+        <path class="pl-fine d2" pathLength="1" d="M104 264C136 257 166 247 200 247C234 247 264 257 296 264"/>
+        <path class="pl-fine d3" pathLength="1" d="M166 214C166 196 234 196 234 214C234 238 224 254 216 266C210 262 190 262 184 266C176 254 166 238 166 214Z"/>
+        <path class="pl-fine d3" pathLength="1" d="M184 266C178 306 168 350 160 398"/>
+        <path class="pl-fine d3" pathLength="1" d="M216 266C222 306 232 350 240 398"/>
+        <path class="pl-line" pathLength="1" d="M200 148C186 128 154 120 132 136C106 156 110 200 124 240C136 274 132 326 141 380C147 412 168 420 176 394C185 362 192 336 200 336C208 336 215 362 224 394C232 420 253 412 259 380C268 326 264 274 276 240C290 200 294 156 268 136C246 120 214 128 200 148Z"/>
+        <path class="pl-glint" pathLength="1" d="M140 168C134 186 135 204 141 224"/>
+      </svg>
+
+      <p class="co co-r">
+        <i class="co-line" aria-hidden="true"></i>
+        <span class="co-txt"><span class="stars" role="img" aria-label="5.0 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><b>5.0 en Google</b><small>22 reseñas</small></span>
+      </p>
+      <p class="co co-l">
+        <i class="co-line" aria-hidden="true"></i>
+        <span class="co-txt"><b>Paciente y puntual</b><small>Lo cuentan sus pacientes</small></span>
+      </p>
+      <p class="co co-r co-r2">
+        <i class="co-line" aria-hidden="true"></i>
+        <span class="co-txt"><b>Horario flexible</b><small>Se adaptan a tu agenda</small></span>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CINTA (frases que más repiten los pacientes) ============ -->
+<section class="ticker" aria-label="Lo que más repiten los pacientes">
+  <div class="ticker-view"><div class="ticker-track">
+    <ul>
+      <li>Paciente</li><li>Puntual</li><li>Explica con claridad</li><li>Amabilidad y compasión</li><li>Horario flexible</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Paciente</li><li>Puntual</li><li>Explica con claridad</li><li>Amabilidad y compasión</li><li>Horario flexible</li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ RESEÑAS: muro de comentarios reales, tres columnas que se mueven con el scroll ============ -->
+<section class="reviews" id="resenas">
+  <div class="wrap">
+    <div class="rv-head">
+      <h2 class="split">Lo cuentan quienes ya se sentaron en la silla.</h2>
+      <p class="rv-score rise"><span class="stars" role="img" aria-label="5.0 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span> 5.0 en Google, 22 reseñas</p>
+    </div>
+
+    <div class="wall" id="wall">
+      <div class="wcol" data-speed="-1">
+        <figure class="wc">
+          <figcaption class="wc-k">Flexibilidad</figcaption>
+          <blockquote>La doctora se adapta al horario del paciente para encontrar una cita que le sirva.</blockquote>
+          <p class="wc-who"><span>Reseñas en Google</span></p>
+        </figure>
+        <figure class="wc">
+          <figcaption class="wc-k">El cambio</figcaption>
+          <blockquote>Una paciente que venía de una mala experiencia en otra clínica cuenta que aquí todo cambió.</blockquote>
+          <p class="wc-who"><span>Reseñas en Google</span></p>
+        </figure>
+      </div>
+      <div class="wcol" data-speed="1">
+        <figure class="wc wc-big">
+          <figcaption class="wc-k">Compasión</figcaption>
+          <blockquote>Quienes se atienden destacan su amabilidad y lo cómodos que se sienten.</blockquote>
+          <p class="wc-who"><span>Reseñas en Google</span></p>
+        </figure>
+        <figure class="wc">
+          <figcaption class="wc-k">Muy puntual</figcaption>
+          <blockquote>Mencionan su puntualidad, paciencia y trabajo excelente, incluso colegas del gremio.</blockquote>
+          <p class="wc-who"><span>Reseñas en Google</span></p>
+        </figure>
+      </div>
+      <div class="wcol" data-speed="-.55">
+        <figure class="wc">
+          <figcaption class="wc-k">Explica todo</figcaption>
+          <blockquote>En una limpieza les explicó con claridad todo lo que encontró.</blockquote>
+          <p class="wc-who"><span>Reseñas en Google</span></p>
+        </figure>
+        <figure class="wc">
+          <figcaption class="wc-k">Horario</figcaption>
+          <blockquote>Atienden de lunes a viernes 9:00 a. m. – 12:00 p. m. · 2:00 p. m. – 7:00 p. m.</blockquote>
+          <p class="wc-who"><span>Dato de la clínica</span></p>
+        </figure>
+        <div class="wc wc-stat">
+          <b>5.0</b>
+          <span class="stars" role="img" aria-label="5.0 de 5 estrellas"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <p>22 reseñas en Google</p>
+        </div>
+      </div>
+    </div>
+    <p class="fine rise">Resumen de reseñas públicas en Google. Calificación y cantidad según Google Maps, noviembre de 2026.</p>
+  </div>
+</section>
+
+<!-- ============ LA DOCTORA (solo se muestra si existe img/doctora.jpg) ============ -->
+<section class="doctor" id="doctora" hidden>
+  <div class="wrap doctor-grid">
+    <div class="doctor-copy">
+      <h2 class="split">Conocé al equipo.</h2>
+      <p class="lead rise">Lo que más repiten sus pacientes: paciente, puntual y explica con claridad.</p>
+      <a class="btn btn-sky rise" href="#cita">Agendar mi cita</a>
+    </div>
+    <figure class="portrait rise" data-slot>
+      <figcaption class="co-cap"><i aria-hidden="true"></i><span>Clínica Dental Alerce</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PRIMERA VISITA ============ -->
+<section class="visit" id="visita">
+  <div class="wrap visit-grid">
+    <div class="visit-copy">
+      <h2 class="split">Tu primera visita, sin sorpresas.</h2>
+      <ol class="steps">
+        <li class="rise"><span class="pill">1</span><div><h3>Reservá en línea</h3><p>Escogés el día y la hora que te queden bien. La cita queda registrada al instante.</p></div></li>
+        <li class="rise"><span class="pill">2</span><div><h3>Valoración con calma</h3><p>Te escuchan, revisan y te explican lo que encuentran, con palabras claras.</p></div></li>
+        <li class="rise"><span class="pill">3</span><div><h3>Decidís con información</h3><p>Conocés tus opciones y el plan paso a paso antes de comenzar cualquier tratamiento.</p></div></li>
+      </ol>
+    </div>
+
+    <!-- Fotos reales de la clínica (con permiso): img/clinica-1.jpg ... Si no hay ninguna, se ve el dibujo. -->
+    <figure class="frame" data-frame data-photos="" data-alt="Consultorio de Clínica Dental Alerce en Naranjo">
+      <svg class="frame-art" viewBox="0 0 400 330" aria-hidden="true" focusable="false">
+        <g class="fa-up">
+          <path pathLength="1" style="--i:0" d="M-14.0 -16.7Q-14.0 -24.0 -6.7 -24.0H6.7Q14.0 -24.0 14.0 -16.7V9.6C14.0 24.0 8.4 24.0 0 24.0C-8.4 24.0 -14.0 24.0 -14.0 9.6Z" transform="translate(35.0 151.1)"/>
+          <path pathLength="1" style="--i:1" d="M-15.5 -17.9Q-15.5 -26.0 -7.4 -26.0H7.4Q15.5 -26.0 15.5 -17.9V10.4C15.5 26.0 9.3 26.0 0 26.0C-9.3 26.0 -15.5 26.0 -15.5 10.4Z" transform="translate(67.5 159.7)"/>
+          <path pathLength="1" style="--i:2" d="M-17.0 -20.2Q-17.0 -29.0 -8.2 -29.0H8.2Q17.0 -29.0 17.0 -20.2V11.6C17.0 29.0 10.2 29.0 0 29.0C-10.2 29.0 -17.0 29.0 -17.0 11.6Z" transform="translate(103.0 165.7)"/>
+          <path pathLength="1" style="--i:3" d="M-17.0 -19.2Q-17.0 -28.0 -8.2 -28.0H8.2Q17.0 -28.0 17.0 -19.2V11.2C17.0 28.0 10.2 28.0 0 28.0C-10.2 28.0 -17.0 28.0 -17.0 11.2Z" transform="translate(140.0 173.0)"/>
+          <path pathLength="1" style="--i:4" d="M-20.0 -21.6Q-20.0 -32.0 -9.6 -32.0H9.6Q20.0 -32.0 20.0 -21.6V12.8C20.0 32.0 12.0 32.0 0 32.0C-12.0 32.0 -20.0 32.0 -20.0 12.8Z" transform="translate(180.0 172.6)"/>
+          <path pathLength="1" style="--i:5" d="M-20.0 -21.6Q-20.0 -32.0 -9.6 -32.0H9.6Q20.0 -32.0 20.0 -21.6V12.8C20.0 32.0 12.0 32.0 0 32.0C-12.0 32.0 -20.0 32.0 -20.0 12.8Z" transform="translate(220.0 172.6)"/>
+          <path pathLength="1" style="--i:6" d="M-17.0 -19.2Q-17.0 -28.0 -8.2 -28.0H8.2Q17.0 -28.0 17.0 -19.2V11.2C17.0 28.0 10.2 28.0 0 28.0C-10.2 28.0 -17.0 28.0 -17.0 11.2Z" transform="translate(260.0 173.0)"/>
+          <path pathLength="1" style="--i:7" d="M-17.0 -20.2Q-17.0 -29.0 -8.2 -29.0H8.2Q17.0 -29.0 17.0 -20.2V11.6C17.0 29.0 10.2 29.0 0 29.0C-10.2 29.0 -17.0 29.0 -17.0 11.6Z" transform="translate(297.0 165.7)"/>
+          <path pathLength="1" style="--i:8" d="M-15.5 -17.9Q-15.5 -26.0 -7.4 -26.0H7.4Q15.5 -26.0 15.5 -17.9V10.4C15.5 26.0 9.3 26.0 0 26.0C-9.3 26.0 -15.5 26.0 -15.5 10.4Z" transform="translate(332.5 159.7)"/>
+          <path pathLength="1" style="--i:9" d="M-14.0 -16.7Q-14.0 -24.0 -6.7 -24.0H6.7Q14.0 -24.0 14.0 -16.7V9.6C14.0 24.0 8.4 24.0 0 24.0C-8.4 24.0 -14.0 24.0 -14.0 9.6Z" transform="translate(365.0 151.1)"/>
+        </g>
+        <g class="fa-gum">
+          <path pathLength="1" d="M15 85.4Q200 160.6 385 85.4"/>
+          <path pathLength="1" d="M15 201.4Q200 276.6 385 201.4"/>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS (cada fila lleva a la cita con el servicio ya escogido) ============ -->
+<section class="services" id="servicios">
+  <div class="wrap svc-wrap">
+    <div class="svc-head">
+      <h2 class="split">Cuidado dental para cada etapa.</h2>
+      <p class="lead rise">Escogé lo que necesitás y la cita ya queda encaminada, con el servicio elegido.</p>
+      <p class="fine rise">Servicios de ejemplo. Se ajustan a lo que ofrece la clínica.</p>
+    </div>
+    <ul class="svc-list">
+      <li class="rise"><button type="button" data-svc="Valoración y limpieza"><b>Valoración y limpieza</b><span>Revisiones y limpiezas para mantener todo en orden.</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+      <li class="rise"><button type="button" data-svc="Odontología para niños"><b>Odontología para niños</b><span>Primeras visitas pensadas para que no tengan miedo.</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+      <li class="rise"><button type="button" data-svc="Restauración (resinas)"><b>Restauración (resinas)</b><span>Con el plan explicado antes de empezar.</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+      <li class="rise"><button type="button" data-svc="Estética dental"><b>Estética dental</b><span>Blanqueamiento y tratamientos a tu medida.</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+      <li class="rise"><button type="button" data-svc="Dolor o urgencia"><b>Dolor o urgencia</b><span>Si algo te molesta, agendá y contanos qué sentís.</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ AGENDAR EN LÍNEA ============ -->
+<section class="book" id="cita">
+  <div class="wrap book-grid">
+    <div class="book-intro">
+      <h2 class="split">Reservá tu hora en menos de un minuto.</h2>
+      <p class="lead rise">Escogé el servicio, el día y la hora. La cita queda registrada de inmediato en la agenda de la clínica, sin esperar respuesta por mensaje.</p>
+      <ul class="facts">
+        <li class="rise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><div><b>Ves las horas libres al instante</b><span>Las ocupadas aparecen tachadas.</span></div></li>
+        <li class="rise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><div><b>Se agrega a tu calendario</b><span>Con un toque, apenas confirmás.</span></div></li>
+        <li class="rise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-feather"/></svg><div><b>Contale a la clínica cómo te sentís</b><span>Opcional. Les llega junto con tu cita para recibirte con calma.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="book-card rise" id="book" aria-live="polite">
+      <ol class="b-steps" aria-label="Pasos">
+        <li class="on" data-s="1"><i>1</i><span>Servicio</span></li>
+        <li data-s="2"><i>2</i><span>Fecha y hora</span></li>
+        <li data-s="3"><i>3</i><span>Tus datos</span></li>
+      </ol>
+
+      <div class="b-pane on" data-step="1">
+        <h3>¿Qué necesitás?</h3>
+        <p class="pre" id="pre" hidden></p>
+        <div class="svc" id="svc"></div>
+      </div>
+
+      <div class="b-pane" data-step="2">
+        <h3>Escogé el día</h3>
+        <div class="days" id="days" role="listbox" aria-label="Días disponibles"></div>
+        <h3 class="mt">Y la hora</h3>
+        <div class="slots" id="slots"><p class="hint">Primero escogé un día.</p></div>
+      </div>
+
+      <div class="b-pane" data-step="3">
+        <h3>Casi listo</h3>
+        <p class="sum" id="sum"></p>
+        <form id="bform" novalidate>
+          <label>Nombre completo<input name="name" autocomplete="name" required></label>
+          <label>Teléfono / WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="8888 8888" required></label>
+          <label><span>Correo <em class="opt">(opcional, para enviarte el resumen)</em></span><input name="email" type="email" autocomplete="email"></label>
+          <fieldset class="feel">
+            <legend>¿Cómo llegás a la visita? <em class="opt">(opcional)</em></legend>
+            <div class="feel-opts">
+              <label><input type="radio" name="feel" value="Con calma"><span>Con calma</span></label>
+              <label><input type="radio" name="feel" value="Algo de nervios"><span>Algo de nervios</span></label>
+              <label><input type="radio" name="feel" value="Bastante miedo"><span>Bastante miedo</span></label>
+              <label><input type="radio" name="feel" value="Mucho miedo"><span>Mucho miedo</span></label>
+            </div>
+          </fieldset>
+          <label><span>¿Algo más que debamos saber? <em class="opt">(opcional)</em></span><textarea name="notes" rows="2" placeholder="Ej: la cita es para mi hijo de 6 años"></textarea></label>
+          <p class="err" id="berr" role="alert"></p>
+        </form>
+        <p class="fine">Usamos tus datos solo para gestionar tu cita y enviarte la confirmación.</p>
+      </div>
+
+      <div class="b-pane" data-step="4">
+        <div class="ok">
+          <span class="okmark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tooth"/></svg></span>
+          <h3>Tu cita quedó reservada.</h3>
+          <p class="sum" id="okSum"></p>
+          <p class="fine" id="chan"></p>
+          <div class="cta-row">
+            <a class="btn" id="icsBtn" href="#" download="cita-clinica-dental-alerce-naranjo.ics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agregar a mi calendario</a>
+            <a class="btn btn-ghost" id="chgBtn" data-wa="" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Necesito cambiarla</a>
+          </div>
+          <p class="fine demo-note" id="demoNote" hidden>Demostración: en la versión final esta cita llega directo a la agenda de la clínica.</p>
+        </div>
+      </div>
+
+      <div class="b-nav" id="bnav">
+        <button type="button" class="btn btn-ghost btn-sm" id="bBack" hidden>Atrás</button>
+        <button type="button" class="btn" id="bNext" disabled>Continuar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <h2 class="split">Te esperamos en Naranjo.</h2>
+      <dl class="info">
+        <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Dónde</dt><dd>50 m norte y 50 m oeste de la estación de bomberos de Naranjo, frente a Tienda Bambú (edificio negro de dos plantas)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=10.09804,-84.3774" target="_blank" rel="noopener">Abrir en Google Maps</a> · <a href="https://waze.com/ul?ll=10.09804,-84.3774&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a></dd></div>
+        <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Horario</dt>
+          <dd class="hours">
+            <span><i>Lunes a viernes</i> 9:00 a. m. – 12:00 p. m. · 2:00 p. m. – 7:00 p. m.</span>
+            <span><i>Sábado</i> 9:00 a. m. – 12:00 p. m. · 2:00 p. m. – 5:00 p. m.</span>
+            <span><i>Domingo</i> Cerrado</span>
+          </dd>
+        </div>
+        <div class="rise"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Teléfono</dt><dd><a href="tel:+50689319065">8931 9065</a></dd></div>
+      </dl>
+      <div class="cta-row rise">
+        <a class="btn btn-sky" href="#cita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agendar en línea</a>
+        <a class="btn btn-ghost-light" data-wa="Hola, tengo una consulta para Clínica Dental Alerce." href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Consulta por WhatsApp</a>
+      </div>
+    </div>
+    <figure class="map rise">
+      <iframe title="Mapa: Clínica Dental Alerce en Naranjo, Alajuela" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=10.09804,-84.3774&z=16&hl=es&output=embed"></iframe>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>Clínica Dental Alerce</b> · Naranjo, Alajuela</p>
+    <p class="credit">Diseñado por Kevin Campos Vega</p>
+    <p class="note">Propuesta de diseño preparada para esta clínica. No es su sitio oficial.</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hola, quiero agendar una cita en Clínica Dental Alerce." href="#" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<!-- ============ ICONOS DE LÍNEA ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12.00 4.70C11.15 3.49 9.20 3.00 7.87 3.97C6.28 5.19 6.53 7.86 7.38 10.30C8.11 12.36 7.87 15.52 8.41 18.81C8.78 20.75 10.05 21.24 10.54 19.66C11.09 17.71 11.51 16.13 12.00 16.13C12.49 16.13 12.91 17.71 13.46 19.66C13.95 21.24 15.22 20.75 15.59 18.81C16.13 15.52 15.89 12.36 16.62 10.30C17.47 7.86 17.72 5.19 16.13 3.97C14.80 3.00 12.85 3.49 12.00 4.70Z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 8.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8L12 3z"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-7 0-12 4-12 10v2l-3 4"/><path d="M8 16h5c4 0 7-4 7-12"/><path d="M12 12h5"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M9.5 14.5c1.5 1.4 3.5 1.4 5 0"/><path d="M12 4c.8-1 2-1.2 3-.6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<script src="main.js"></script>
+</body>
+</html>
