@@ -8,6 +8,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SKIN = document.body.dataset.skin;
 
 $$("[data-wa]").forEach(a => {
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`;
@@ -37,7 +38,7 @@ $$(".split").forEach(el => {
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
 }, { threshold: .15, rootMargin: "0px 0px -5% 0px" });
-$$(".rise,.split,.frame").forEach(el => io.observe(el));
+$$(".rise,.split,.reveal").forEach(el => io.observe(el));
 
 // Fotos reales opcionales: el <img> se crea solo si el archivo existe en img/.
 // Así la página se ve completa con o sin fotos, y no hay que tocar el código al agregarlas.
@@ -45,7 +46,7 @@ const probe = (src) => new Promise(res => { const i = new Image(); i.onload = ()
 const known = new Map();
 const exists = (src) => { if (!known.has(src)) known.set(src, probe(src)); return known.get(src); };
 const makeImg = (src, alt) => { const i = new Image(); i.src = src; i.alt = alt || ""; i.decoding = "async"; return i; };
-// Retrato de la doctora: portada y sección "Conocé a la doctora"
+// Retrato del profesional: portada y sección "Conocé a..."
 Promise.resolve(false).then(ok => {
   if (!ok) return;
   $$(".who, .doctor").forEach(box => {
@@ -53,57 +54,38 @@ Promise.resolve(false).then(ok => {
     box.hidden = false;
   });
 });
-// Marco de la primera visita: las fotos que existan se alternan con un fundido
+// Fotos del consultorio: las que existan se alternan con un fundido; si no hay ninguna, el marco no aparece
 $$("[data-frame][data-photos]").forEach(frame => {
   const srcs = frame.dataset.photos.split(/\s+/).filter(Boolean);
   Promise.all(srcs.map(exists)).then(oks => {
     const live = srcs.filter((_, k) => oks[k]).map((s, k) => makeImg(s, k ? "" : frame.dataset.alt));
     if (!live.length) return;
     live.forEach(i => frame.append(i));
-    frame.classList.add("has-img");
+    frame.hidden = false; frame.closest("section").classList.add("has-photos");
     let k = 0; requestAnimationFrame(() => live[0].classList.add("on"));
     if (live.length > 1 && !reduce) setInterval(() => { live[k].classList.remove("on"); k = (k + 1) % live.length; live[k].classList.add("on"); }, 5200);
   });
 });
 
 /* =====================================================================
-   4) MOVIMIENTO: titular en escalera, diente, cinta y muro de reseñas
+   4) MOVIMIENTO COMÚN: barra, WhatsApp, cinta y línea de pasos
    ===================================================================== */
 const hero = $(".hero"), stage = $("#stage"), nav = $("#nav");
-
-// Cinta de frases: se desplaza con el scroll (no sola)
 const tickerEl = $(".ticker"), tickerTrack = $(".ticker-track");
-function moveTicker() {
-  if (reduce || !tickerEl) return;
-  const r = tickerEl.getBoundingClientRect(), half = tickerTrack.scrollWidth / 2;
-  const prog = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
-  tickerTrack.style.setProperty("--tx", (-half * .55 * prog).toFixed(1) + "px");
-}
-
-// Muro de reseñas: tres columnas que suben y bajan en sentidos opuestos
-const wall = $("#wall"), wcols = $$(".wcol", wall || document);
-const wide = matchMedia("(min-width: 1001px)");
-function moveWall() {
-  if (!wall) return;
-  if (reduce || !wide.matches) { wcols.forEach(c => c.style.removeProperty("--ty")); return; }
-  const r = wall.getBoundingClientRect();
-  const prog = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1) - .5;
-  wcols.forEach(c => c.style.setProperty("--ty", (prog * 2 * (+c.dataset.speed || 0) * 90).toFixed(1) + "px"));
-}
-
-// Barra, botón de WhatsApp, titular que converge, línea de pasos
 const steps = $(".steps");
 let ticking = false;
 function onScroll() {
-  const y = scrollY, h = hero.offsetHeight;
+  const y = scrollY, h = hero ? hero.offsetHeight : innerHeight;
   nav.classList.toggle("solid", y > 24);
   document.documentElement.classList.toggle("past-hero", y > h * .7);
+  document.documentElement.style.setProperty("--sy", y.toFixed(0));
   if (!reduce) {
-    const p = clamp(y / (h * .8), 0, 1);
-    stage.style.setProperty("--hs", p.toFixed(3));
-    stage.style.setProperty("--py", (-y * .1).toFixed(1));
+    if (stage) stage.style.setProperty("--hs", clamp(y / (h * .8), 0, 1).toFixed(3));
+    if (tickerEl && tickerTrack && tickerEl.dataset.scroll !== "off") {
+      const r = tickerEl.getBoundingClientRect(), half = tickerTrack.scrollWidth / 2;
+      tickerTrack.style.setProperty("--tx", (-half * .55 * clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1)).toFixed(1) + "px");
+    }
   }
-  moveTicker(); moveWall();
   if (steps) {
     const r = steps.getBoundingClientRect();
     steps.style.setProperty("--prog", clamp((innerHeight * .65 - r.top) / r.height, 0, 1).toFixed(3));
@@ -113,7 +95,6 @@ function onScroll() {
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
-
 
 /* =====================================================================
    5) RESERVA DE CITAS EN LÍNEA
@@ -323,4 +304,82 @@ const BOOKING = {
     } catch { $(".open").hidden = true; }
   })();
   show(1);
+})();
+
+/* =====================================================================
+   6) MOVIMIENTO PROPIO DE CADA ESTILO (un momento principal por página)
+   ===================================================================== */
+(() => {
+  const wall = $("#wall");
+
+  // Revista: la insignia gira con el scroll y las reseñas se recorren de lado
+  if (SKIN === "A") {
+    const badge = $(".badge");
+    if (badge && !reduce) addEventListener("scroll", () => badge.style.setProperty("--rot", (scrollY * .12).toFixed(1) + "deg"), { passive: true });
+    if (wall) {
+      const prev = $("#rvPrev"), next = $("#rvNext"), bar = $("#rvBar");
+      const step = () => (wall.querySelector(".wc")?.offsetWidth || 320) + 24;
+      prev?.addEventListener("click", () => wall.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
+      next?.addEventListener("click", () => wall.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
+      const upd = () => { const m = wall.scrollWidth - wall.clientWidth; if (bar) bar.style.setProperty("--p", m > 0 ? (wall.scrollLeft / m).toFixed(3) : 1); };
+      wall.addEventListener("scroll", upd, { passive: true }); upd();
+    }
+  }
+
+  // Póster: el sello de calificación gira al ritmo del scroll
+  if (SKIN === "B" && !reduce) {
+    const st = $(".sticker");
+    if (st) addEventListener("scroll", () => st.style.setProperty("--rot", (scrollY * -.18).toFixed(1) + "deg"), { passive: true });
+  }
+
+  // Burbujas: los ojos del diente siguen al dedo o al cursor
+  if (SKIN === "C" && !reduce) {
+    const eyes = $$(".pupil");
+    const mascot = $(".mascot");
+    if (eyes.length && mascot) {
+      addEventListener("pointermove", (e) => {
+        const r = mascot.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260) * 4;
+        eyes.forEach(p => p.style.transform = `translate(${(dx / d * k).toFixed(2)}px, ${(dy / d * k).toFixed(2)}px)`);
+      }, { passive: true });
+    }
+  }
+
+  // Consultorio: estado de hoy según el horario real de la reserva
+  if (SKIN === "D") {
+    const el = $("#todayState");
+    if (el) {
+      const now = new Date(), rs = BOOKING.hours[now.getDay()], h = now.getHours() + now.getMinutes() / 60;
+      const f = (v) => { const hh = Math.floor(v), mm = Math.round((v - hh) * 60); return `${((hh + 11) % 12) + 1}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${hh < 12 ? "a. m." : "p. m."}`; };
+      const open = rs && rs.find(([a, b]) => h >= a && h < b);
+      el.textContent = open ? `Abierto ahora, hasta las ${f(open[1])}` : rs && rs.find(([a]) => h < a) ? `Hoy abren a las ${f(rs.find(([a]) => h < a)[0])}` : "Cerrado por hoy";
+      el.dataset.open = open ? "1" : "0";
+    }
+  }
+
+  // Jardín: una reseña a la vez, con fundido
+  if (SKIN === "E" && wall) {
+    const cards = $$(".wc", wall), dots = $("#rvDots");
+    let k = 0, timer;
+    const show = (n) => {
+      k = (n + cards.length) % cards.length;
+      cards.forEach((c, i) => { c.classList.toggle("on", i === k); c.setAttribute("aria-hidden", i === k ? "false" : "true"); });
+      $$("button", dots || document).forEach((b, i) => b.setAttribute("aria-current", i === k ? "true" : "false"));
+    };
+    if (dots) cards.forEach((_, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Reseña ${i + 1}`); b.onclick = () => { show(i); restart(); }; dots.append(b); });
+    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(k + 1), 7000); };
+    wall.addEventListener("pointerenter", () => clearInterval(timer)); wall.addEventListener("pointerleave", restart);
+    wall.addEventListener("focusin", () => clearInterval(timer));
+    show(0); restart();
+  }
+
+  // Plano: la mira sigue al cursor sobre la portada
+  if (SKIN === "F" && !reduce && hero) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+      hero.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+    }, { passive: true });
+  }
 })();
