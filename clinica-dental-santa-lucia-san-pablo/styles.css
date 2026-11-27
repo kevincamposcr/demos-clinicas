@@ -267,6 +267,10 @@ html.intro{overflow:hidden}
 @media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 @media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}.progress{display:none}}
 
+/* logo real de la clínica en la barra (cuando existe img/logo.jpg); el nombre queda solo para lectores de pantalla */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand-logo{display:block;height:2.5rem;width:auto;max-width:11rem;object-fit:contain;border-radius:var(--r-s,6px)}
+
 /* ============ ESTILO F · PLANO: odontograma, cuadrícula milimétrica, tipografía técnica, esquinas rectas ============ */
 :root{--grid:color-mix(in srgb,var(--ink) 9%,transparent)}
 body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:3rem 3rem;background-position:-1px -1px}

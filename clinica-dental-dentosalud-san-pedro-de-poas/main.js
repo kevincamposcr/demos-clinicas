@@ -63,7 +63,7 @@ const known = new Map();
 const exists = (src) => { if (!known.has(src)) known.set(src, probe(src)); return known.get(src); };
 const makeImg = (src, alt) => { const i = new Image(); i.src = src; i.alt = alt || ""; i.decoding = "async"; return i; };
 // Retrato del profesional: portada y sección "Conocé a..."
-Promise.resolve(false).then(ok => {
+exists("img/doctora.jpg").then(ok => {
   if (!ok) return;
   $$(".who, .doctor").forEach(box => {
     $("[data-slot]", box).prepend(makeImg("img/doctora.jpg", "Dra. Ramírez"));

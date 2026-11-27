@@ -268,6 +268,10 @@ html.intro{overflow:hidden}
 @media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 @media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}.progress{display:none}}
 
+/* logo real de la clínica en la barra (cuando existe img/logo.jpg); el nombre queda solo para lectores de pantalla */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand-logo{display:block;height:2.5rem;width:auto;max-width:11rem;object-fit:contain;border-radius:var(--r-s,6px)}
+
 /* ============ ESTILO E · JARDÍN: cálido y orgánico, serif suave, una reseña a la vez ============ */
 body{letter-spacing:.003em}
 h1,h2,h3{font-variation-settings:"opsz" 72;letter-spacing:-.018em}
