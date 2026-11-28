@@ -94,7 +94,7 @@ $$('.mq').forEach(m=>{const t=$('.mq-t',m);if(!t)return;const c=t.cloneNode(true
 /* Reels y videos bajo demanda: no se carga nada de terceros hasta que la persona lo pide */
 $$('[data-embed]').forEach(b=>b.addEventListener('click',()=>{
   const f=d.createElement('iframe');f.src=b.dataset.embed;f.title=b.dataset.title||'Video';f.allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';f.allowFullscreen=true;f.loading='lazy';
-  b.replaceWith(f);
+  const w=d.createElement('div');w.className=b.className+' on';w.appendChild(f);b.replaceWith(w);
 }));
 
 /* Hoja de contacto */
