@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio Clínico Poás | Exámenes de laboratorio en San Pedro de Poás</title>
+<meta name="description" content="Laboratorio microbiológico y químico clínico en San Pedro de Poás, con más de 25 años de experiencia. Exámenes de sangre, orina, heces, hormonas, ETS, doping y servicio a domicilio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B4FD6">
+<meta property="og:title" content="Laboratorio Clínico Poás">
+<meta property="og:description" content="Exámenes de laboratorio en San Pedro de Poás desde hace más de 25 años. Consulte por WhatsApp.">
+<meta property="og:image" content="img/og-image.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Colores y tipografía =====
+   Azul Poás: el azul del logo.
+   Los colores de los tapones (lavanda, gris, dorado, rojo, ámbar) son los
+   mismos que usan los tubos de muestra; aquí marcan el tipo de examen. */
+:root{
+  --azul:#0B4FD6;
+  --azul-osc:#0A2A73;
+  --tinta:#0C1B3A;
+  --texto:#33415C;
+  --papel:#F4F7FC;
+  --blanco:#fff;
+  --niebla:#D9E3F2;
+  --lavanda:#8B6AD6;
+  --gris:#8C97A3;
+  --dorado:#E0AE33;
+  --rojo:#D8473C;
+  --ambar:#1E9C93;
+  --sangre:#9E1B22;
+  --display:"Schibsted Grotesk",system-ui,sans-serif;
+  --cuerpo:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --ancho:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--papel);color:var(--texto);font:400 1.0625rem/1.6 var(--cuerpo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);color:var(--tinta);margin:0;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}
+.wrap{width:min(100% - 40px,var(--ancho));margin-inline:auto}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== Aviso de propuesta (quitar en la versión final) ===== */
+.aviso{background:var(--tinta);color:#C9D6F2;font-size:.82rem;text-align:center;padding:7px 16px}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 1rem/1 var(--cuerpo);text-decoration:none;border-radius:999px;padding:15px 24px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--azul);color:#fff}
+.btn-wa:hover{background:var(--azul-osc)}
+.btn-linea{border-color:var(--niebla);color:var(--tinta);background:var(--blanco)}
+.btn-linea:hover{border-color:var(--azul);color:var(--azul)}
+
+/* ===== Navegación ===== */
+.nav{position:sticky;top:0;z-index:20;background:rgba(244,247,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.sc{border-color:var(--niebla)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{height:38px;width:auto}
+.marca b{font:800 1.05rem/1.05 var(--display);color:var(--tinta);letter-spacing:-.01em}
+.marca b span{display:block;font-weight:600;color:var(--azul)}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:28px}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--texto)}
+.nav ul a:hover{color:var(--azul)}
+.nav .btn{padding:11px 18px;font-size:.95rem}
+@media(min-width:900px){.nav ul{display:flex}}
+@media(max-width:520px){.nav .btn span{display:none}.nav .btn{padding:11px}}
+
+/* ===== Portada ===== */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px}
+.hero::after{ /* silueta del volcán, tomada del logo */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:180px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath d='M0 170 L520 170 L700 40 L742 78 L770 52 L800 84 L980 170 L1440 170' fill='none' stroke='%23C9D7EE' stroke-width='2'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:44px}
+.hero .wrap>*{min-width:0}
+.hero h1{font-size:clamp(2.4rem,8.6vw,4.3rem);font-weight:800;max-width:15ch;text-wrap:balance}
+.hero .lead{margin-top:20px;font-size:1.18rem;max-width:34rem;color:var(--texto)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.confianza{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.98rem}
+.confianza li{display:flex;align-items:center;gap:8px;color:var(--tinta);font-weight:500}
+.confianza svg{width:19px;height:19px;color:var(--azul)}
+.punto{width:10px;height:10px;border-radius:50%;background:var(--gris);box-shadow:0 0 0 4px rgba(140,151,163,.18)}
+.punto.on{background:#1FA463;box-shadow:0 0 0 4px rgba(31,164,99,.18)}
+.estrellas{color:var(--dorado);letter-spacing:1px}
+.hero::after{display:none}
+@media(min-width:960px){.hero::after{display:block}.hero{padding:80px 0 96px}.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center}}
+
+/* ===== Gradilla de tubos (lo interactivo de la portada) ===== */
+.gradilla{background:var(--blanco);border:1px solid var(--niebla);border-radius:28px;padding:26px 22px 22px;box-shadow:0 30px 60px -36px rgba(12,27,58,.35)}
+.gradilla h2{font-size:1.15rem;font-weight:700}
+.gradilla .ayuda{font-size:.95rem;margin-top:4px}
+.tubos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px;align-items:end;position:relative}
+.tubos::after{ /* riel de la gradilla, delante de los tubos */
+  content:"";position:absolute;left:-8px;right:-8px;bottom:calc(2.4em + 34px);height:16px;border-radius:5px;background:rgba(201,215,238,.92);z-index:2;pointer-events:none}
+.tubo{appearance:none;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font:500 .74rem/1.2 var(--cuerpo);color:var(--texto);position:relative;z-index:1;min-width:0}
+.tubo svg{width:100%;max-width:52px;height:auto;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.tubo span{min-height:2.4em;text-align:center;width:max-content;max-width:62px}
+.tubo[aria-pressed="true"] svg{transform:translateY(-16px)}
+.tubo[aria-pressed="true"] span{color:var(--tinta);font-weight:700}
+.tubo:hover svg{transform:translateY(-6px)}
+.tubo[aria-pressed="true"]:hover svg{transform:translateY(-16px)}
+@media(max-width:480px){.gradilla{padding:22px 16px 18px}.tubo{font-size:.7rem}.tubos{gap:3px}.tubo span{min-height:0;height:2.4em;white-space:nowrap}.tubo:nth-child(even) span{padding-top:1.2em}}
+.ficha{margin-top:16px;border-top:1px solid var(--niebla);padding-top:20px;min-height:208px}
+.ficha h3{font-size:1.45rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.ficha h3 i{width:14px;height:14px;border-radius:4px;flex:none}
+.ficha p{margin-top:8px}
+.prep{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 13px;border-radius:999px;font-weight:700;font-size:.92rem}
+.prep svg{width:17px;height:17px}
+.prep.ayuno{background:#FFF4DC;color:#7A5300}
+.prep.libre{background:#E4F5EC;color:#146B41}
+.ficha .btn{margin-top:18px;padding:12px 18px;font-size:.95rem}
+@media (prefers-reduced-motion:no-preference){
+  .tubo svg{animation:sube .7s cubic-bezier(.2,.9,.3,1) both}
+  .tubo:nth-child(2) svg{animation-delay:.06s}.tubo:nth-child(3) svg{animation-delay:.12s}.tubo:nth-child(4) svg{animation-delay:.18s}
+  .tubo:nth-child(5) svg{animation-delay:.24s}.tubo:nth-child(6) svg{animation-delay:.3s}.tubo:nth-child(7) svg{animation-delay:.36s}
+}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+
+/* ===== Secciones ===== */
+.sec{padding:84px 0}
+.sec-cab{max-width:40rem}
+.sec-cab h2{font-size:clamp(2rem,4.6vw,3rem);font-weight:800}
+.sec-cab p{margin-top:14px;font-size:1.1rem}
+.blanca{background:var(--blanco);border-block:1px solid var(--niebla)}
+
+/* ===== Exámenes ===== */
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.92rem}
+.leyenda span{display:inline-flex;align-items:center;gap:7px}
+.tapon{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.grupos{display:grid;gap:0;margin-top:40px;border-top:2px solid var(--tinta)}
+.grupo{display:grid;gap:12px;padding:26px 0;border-bottom:1px solid var(--niebla)}
+.grupo h3{font-size:1.3rem;font-weight:700}
+.grupo .nota{font-size:.95rem;margin-top:4px}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lista li{display:inline-flex;align-items:center;gap:8px;background:var(--papel);border:1px solid var(--niebla);border-radius:10px;padding:8px 12px;font-size:.97rem;color:var(--tinta)}
+@media(min-width:860px){.grupo{grid-template-columns:300px 1fr;gap:40px;align-items:start}}
+
+/* ===== Promoción y paquetes ===== */
+.promo{background:var(--azul);color:#DCE7FF;border-radius:28px;padding:34px 28px;display:grid;gap:22px;position:relative;overflow:hidden}
+.promo h3{color:#fff;font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800}
+.promo .precio{font:800 clamp(2.6rem,7vw,3.8rem)/1 var(--display);color:#fff;letter-spacing:-.03em}
+.promo .antes{font-size:1rem;margin-top:6px}
+.promo .antes s{opacity:.8}
+.promo ul{margin:12px 0 0;padding-left:20px}
+.promo .btn{background:#fff;color:var(--azul)}
+.promo .btn:hover{background:#E6EEFF}
+@media(min-width:860px){.promo{grid-template-columns:1.3fr .7fr;align-items:end;padding:44px}}
+.paquetes{display:grid;gap:18px;margin-top:22px}
+.paq{background:var(--blanco);border:1px solid var(--niebla);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.paq .tapones{display:flex;gap:5px;margin-bottom:16px}
+.paq h3{font-size:1.3rem;font-weight:700}
+.paq ul{margin:12px 0 18px;padding-left:18px;flex:1}
+.paq li{margin:3px 0}
+.paq .req{font-size:.9rem;font-weight:700;color:#7A5300;margin-bottom:14px}
+.paq .req.no{color:#146B41}
+.paq a{font-weight:700;color:var(--azul);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.paq a:hover{text-decoration:underline}
+.paq a svg{width:18px;height:18px}
+@media(min-width:700px){.paquetes{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.paquetes{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== A domicilio ===== */
+.domi{display:grid;gap:34px;align-items:center}
+.domi .cuadro{background:var(--tinta);color:#C9D6F2;border-radius:28px;padding:34px 30px}
+.domi .cuadro h3{color:#fff;font-size:1.25rem;font-weight:700;margin-bottom:16px}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(201,214,242,.18)}
+.pasos li::before{content:counter(p);width:30px;height:30px;border-radius:50%;border:1.5px solid #8FB0F5;color:#fff;font:700 .9rem/27px var(--display);text-align:center}
+.pasos b{color:#fff;display:block}
+@media(min-width:900px){.domi{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* ===== Antes de venir ===== */
+.prepara{display:grid;gap:18px;margin-top:40px}
+.col{border-radius:24px;padding:28px;border:1px solid var(--niebla);background:var(--blanco)}
+.col h3{font-size:1.3rem;font-weight:700;display:flex;gap:10px;align-items:center}
+.col h3 svg{width:24px;height:24px}
+.col.con h3 svg{color:#B47B00}.col.sin h3 svg{color:#1A8752}
+.col ul{margin:14px 0 0;padding-left:20px}
+.col li{margin:5px 0}
+.consejo{margin-top:18px;font-size:1rem}
+@media(min-width:800px){.prepara{grid-template-columns:1fr 1fr}}
+
+/* ===== Quiénes somos y opinión ===== */
+.somos{display:grid;gap:40px}
+.foto{margin:0;border-radius:28px;overflow:hidden;position:relative;background:var(--azul-osc)}
+@media(min-width:960px){.foto{grid-column:1/-1}}
+.foto img{width:100%;height:auto;aspect-ratio:1080/428;object-fit:cover}
+.foto figcaption{position:absolute;left:16px;bottom:14px;background:rgba(10,27,58,.78);color:#fff;font-size:.88rem;padding:6px 12px;border-radius:999px}
+.somos .texto p+p{margin-top:14px}
+.somos .texto h2{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;margin-bottom:18px}
+.firma{display:flex;align-items:center;gap:14px;margin-top:24px}
+.firma .ini{width:52px;height:52px;border-radius:50%;background:var(--azul);color:#fff;font:800 1.1rem/52px var(--display);text-align:center;flex:none}
+.firma b{display:block;color:var(--tinta)}
+.opinion{margin:0;background:var(--blanco);border:1px solid var(--niebla);border-radius:28px;padding:32px 28px;position:relative}
+.opinion blockquote{margin:0;font:600 clamp(1.25rem,2.6vw,1.6rem)/1.35 var(--display);color:var(--tinta);letter-spacing:-.01em}
+.opinion blockquote p+p{margin-top:12px;font:400 1.05rem/1.6 var(--cuerpo);color:var(--texto);letter-spacing:0}
+.opinion figcaption{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:.95rem}
+.opinion figcaption b{color:var(--tinta)}
+.opinion a{color:var(--azul);font-weight:700}
+@media(min-width:960px){.somos{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
+
+/* ===== Horario y ubicación ===== */
+.ubica{display:grid;gap:28px;margin-top:40px}
+.tabla{width:100%;border-collapse:collapse;font-size:1.05rem}
+.tabla td{padding:13px 0;border-bottom:1px solid var(--niebla)}
+.tabla td:last-child{text-align:right;font:700 1.05rem var(--display);color:var(--tinta)}
+.tabla tr.hoy td{color:var(--azul)}
+.estado{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--tinta);margin-bottom:12px}
+.datos{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.datos li{display:flex;gap:12px;align-items:flex-start}
+.datos svg{width:22px;height:22px;color:var(--azul);flex:none;margin-top:2px}
+.datos a{text-decoration:none;font:700 1.08rem var(--display);color:var(--tinta)}
+.datos a:hover{color:var(--azul)}
+.mapa{border-radius:24px;overflow:hidden;border:1px solid var(--niebla);background:var(--niebla);min-height:320px}
+.mapa iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.rutas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(min-width:900px){.ubica{grid-template-columns:.9fr 1.1fr;gap:48px}}
+
+/* ===== Cierre y pie ===== */
+.cierre{background:var(--azul);color:#DCE7FF;padding:72px 0;text-align:center;position:relative;overflow:hidden}
+.cierre img{width:64px;margin:0 auto 18px}
+.cierre h2{color:#fff;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;max-width:20ch;margin-inline:auto;text-wrap:balance}
+.cierre p{margin:14px auto 0;max-width:32rem}
+.cierre .btn{margin-top:28px;background:#fff;color:var(--azul)}
+.cierre .btn:hover{background:#E6EEFF}
+footer{background:var(--tinta);color:#9FB0D3;padding:44px 0 96px;font-size:.95rem}
+footer .wrap{display:grid;gap:24px}
+footer .marca b{color:#fff}
+footer .marca b span{color:#8FB0F5}
+.redes{display:flex;gap:10px}
+.redes a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(159,176,211,.35);display:grid;place-items:center;color:#fff}
+.redes a:hover{border-color:#fff}
+.redes svg{width:20px;height:20px}
+.credito{border-top:1px solid rgba(159,176,211,.2);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(min-width:800px){footer{padding-bottom:44px}footer .wrap{grid-template-columns:1fr auto}.credito{grid-column:1/-1}}
+
+/* ===== WhatsApp flotante (celular) ===== */
+.flota{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:#1FA463;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(12,27,58,.5)}
+.flota svg{width:30px;height:30px}
+@media(min-width:900px){.flota{display:none}}
+</style>
+</head>
+<body>
+
+<!-- Aviso de propuesta: borrar este bloque en la versión final -->
+<div class="aviso">Propuesta de página web para Laboratorio Clínico Poás. Esta es una versión de prueba, no la página oficial.</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Laboratorio Clínico Poás, inicio">
+      <img src="img/icono-azul.webp" alt="" width="27" height="38">
+      <b>Laboratorio<span>Clínico Poás</span></b>
+    </a>
+    <ul>
+      <li><a href="#examenes">Exámenes</a></li>
+      <li><a href="#paquetes">Paquetes</a></li>
+      <li><a href="#domicilio">A domicilio</a></li>
+      <li><a href="#preparacion">Antes de venir</a></li>
+      <li><a href="#ubicacion">Horario y ubicación</a></li>
+    </ul>
+    <a class="btn btn-wa" data-wa="Hola, quisiera hacer una consulta." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2 2.9 2.6 5.5 5.6 6l1.2-1.3-1.9-1-1 .7a5 5 0 0 1-2.3-2.4l.7-1-1-1.9z"/></svg><span>Escribir por WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- ===== Portada ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Exámenes de laboratorio en San Pedro de Poás</h1>
+      <p class="lead">Más de 25 años analizando las muestras de las familias de Poás. Atendemos adultos y niños, entregamos resultados confiables y, si usted no puede venir, vamos a su casa.</p>
+      <div class="acciones">
+        <a class="btn btn-wa" data-wa="Hola, quisiera consultar por un examen." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2 2.9 2.6 5.5 5.6 6l1.2-1.3-1.9-1-1 .7a5 5 0 0 1-2.3-2.4l.7-1-1-1.9z"/></svg>Consultar por WhatsApp</a>
+        <a class="btn btn-linea" href="#examenes">Ver exámenes</a>
+      </div>
+      <ul class="confianza">
+        <li><i class="punto" id="puntoHero"></i><span id="estadoHero">Lunes a viernes desde las 6:30 a.m.</span></li>
+        <li><span class="estrellas" aria-hidden="true">★★★★★</span>5.0 en Google</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Servicio a domicilio</li>
+      </ul>
+    </div>
+
+    <!-- Gradilla: cada tubo muestra qué revisa el examen y si necesita ayuno -->
+    <div class="gradilla" aria-labelledby="gradillaTit">
+      <h2 id="gradillaTit">¿Necesita venir en ayunas?</h2>
+      <p class="ayuda">Toque un examen para ver qué revisa y cómo prepararse.</p>
+      <div class="tubos" id="tubos" role="group" aria-label="Exámenes"></div>
+      <div class="ficha" id="ficha" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Exámenes ===== -->
+<section class="sec blanca" id="examenes">
+  <div class="wrap">
+    <div class="sec-cab">
+      <h2>Lo que analizamos</h2>
+      <p>Somos un laboratorio microbiológico y químico clínico. Si no ve su examen en la lista, escríbanos y le decimos si lo hacemos.</p>
+    </div>
+    <div class="leyenda" aria-label="Colores según el tipo de muestra">
+      <span><i class="tapon" style="background:var(--lavanda)"></i>Sangre completa</span>
+      <span><i class="tapon" style="background:var(--gris)"></i>Glucosa</span>
+      <span><i class="tapon" style="background:var(--dorado)"></i>Química y hormonas</span>
+      <span><i class="tapon" style="background:var(--rojo)"></i>Pruebas especiales</span>
+      <span><i class="tapon" style="background:var(--ambar)"></i>Orina y heces</span>
+    </div>
+
+    <div class="grupos">
+      <div class="grupo">
+        <div><h3>General de adulto</h3><p class="nota">El chequeo de rutina para saber cómo está.</p></div>
+        <ul class="lista">
+          <li><i class="tapon" style="background:var(--lavanda)"></i>Hemograma completo</li>
+          <li><i class="tapon" style="background:var(--gris)"></i>Glucosa</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Perfil de lípidos</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Ácido úrico</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Perfil renal</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Enzimas hepáticas</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Antígeno prostático (PSA)</li>
+        </ul>
+      </div>
+      <div class="grupo">
+        <div><h3>Infantil</h3><p class="nota">Exámenes de control para niños y niñas.</p></div>
+        <ul class="lista">
+          <li><i class="tapon" style="background:var(--lavanda)"></i>Hemograma</li>
+          <li><i class="tapon" style="background:var(--gris)"></i>Glucosa al azar</li>
+          <li><i class="tapon" style="background:var(--ambar)"></i>Orina general</li>
+          <li><i class="tapon" style="background:var(--ambar)"></i>Heces por parásitos</li>
+        </ul>
+      </div>
+      <div class="grupo">
+        <div><h3>Hormonal y nutricional</h3><p class="nota">Tiroides, fertilidad, estrés y vitaminas.</p></div>
+        <ul class="lista">
+          <li><i class="tapon" style="background:var(--dorado)"></i>TSH, T3 y T4</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>FSH y LH</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Estradiol y progesterona</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Testosterona total</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Cortisol</li>
+          <li><i class="tapon" style="background:var(--dorado)"></i>Vitamina D</li>
+          <li><i class="tapon" style="background:var(--rojo)"></i>Prueba de embarazo</li>
+        </ul>
+      </div>
+      <div class="grupo">
+        <div><h3>ETS y pruebas rápidas</h3><p class="nota">Algunas con resultado el mismo día.</p></div>
+        <ul class="lista">
+          <li><i class="tapon" style="background:var(--rojo)"></i>Paquete ETS Check</li>
+          <li><i class="tapon" style="background:var(--rojo)"></i>Dengue (IgG, IgM y NS1)</li>
+          <li><i class="tapon" style="background:var(--rojo)"></i>Hepatitis A</li>
+        </ul>
+      </div>
+      <div class="grupo">
+        <div><h3>Orina, heces y cultivos</h3><p class="nota">Incluye cultivos bacteriológicos y de hongos.</p></div>
+        <ul class="lista">
+          <li><i class="tapon" style="background:var(--ambar)"></i>Orina general</li>
+          <li><i class="tapon" style="background:var(--ambar)"></i>Heces por parásitos</li>
+          <li><i class="tapon" style="background:var(--ambar)"></i>Sangre oculta en heces</li>
+          <li><i class="tapon" style="background:var(--ambar)"></i>Cultivos bacteriológicos</li>
+          <li><i class="tapon" style="background:var(--ambar)"></i>Cultivos de hongos</li>
+        </ul>
+      </div>
+      <div class="grupo">
+        <div><h3>Doping</h3><p class="nota">Análisis de drogas de abuso, por ejemplo para trabajo.</p></div>
+        <ul class="lista">
+          <li><i class="tapon" style="background:var(--ambar)"></i>Panel de 5 drogas</li>
+          <li><i class="tapon" style="background:var(--ambar)"></i>Panel de 10 drogas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Promoción y paquetes ===== -->
+<section class="sec" id="paquetes">
+  <div class="wrap">
+    <!-- Promoción del mes: cambiar texto y precio cada mes -->
+    <div class="promo">
+      <div>
+        <h3>Promoción de diciembre</h3>
+        <p style="margin-top:8px">Un regalo de salud para usted o para alguien de su familia:</p>
+        <ul>
+          <li>Glucosa</li>
+          <li>Perfil de lípidos (colesterol total, HDL, LDL y triglicéridos)</li>
+          <li>Ácido úrico</li>
+          <li>Perfil renal (nitrógeno ureico y creatinina)</li>
+        </ul>
+      </div>
+      <div>
+        <p class="precio">₡24 000</p>
+        <p class="antes">Precio regular <s>₡48 000</s>. Requiere ayuno.</p>
+        <a class="btn" style="margin-top:20px" data-wa="Hola, me interesa la promoción de diciembre (₡24 000)." href="#">Apartar mi cita</a>
+      </div>
+    </div>
+
+    <div class="paquetes">
+      <article class="paq">
+        <div class="tapones"><i class="tapon" style="background:var(--lavanda)"></i><i class="tapon" style="background:var(--gris)"></i><i class="tapon" style="background:var(--dorado)"></i></div>
+        <h3>Examen general</h3>
+        <ul><li>Glucosa</li><li>Perfil de lípidos</li><li>Ácido úrico</li><li>Hemograma completo</li></ul>
+        <p class="req">Requiere ayuno de 8 a 12 horas</p>
+        <a data-wa="Hola, quisiera el precio del Examen general." href="#">Consultar precio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/></svg></a>
+      </article>
+      <article class="paq">
+        <div class="tapones"><i class="tapon" style="background:var(--lavanda)"></i><i class="tapon" style="background:var(--gris)"></i><i class="tapon" style="background:var(--dorado)"></i></div>
+        <h3>General, renal y hepático</h3>
+        <ul><li>Todo el examen general</li><li>Nitrógeno ureico y creatinina</li><li>TGO, TGP, GGT y fosfatasa alcalina</li></ul>
+        <p class="req">Requiere ayuno de 8 a 12 horas</p>
+        <a data-wa="Hola, quisiera el precio del paquete General, renal y hepático." href="#">Consultar precio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/></svg></a>
+      </article>
+      <article class="paq">
+        <div class="tapones"><i class="tapon" style="background:var(--lavanda)"></i><i class="tapon" style="background:var(--gris)"></i><i class="tapon" style="background:var(--ambar)"></i></div>
+        <h3>Control infantil</h3>
+        <ul><li>Hemograma</li><li>Glucosa al azar</li><li>Orina general</li><li>Heces por parásitos</li></ul>
+        <p class="req no">Consulte la preparación para su hijo</p>
+        <a data-wa="Hola, quisiera el precio del Control infantil." href="#">Consultar precio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/></svg></a>
+      </article>
+      <article class="paq">
+        <div class="tapones"><i class="tapon" style="background:var(--ambar)"></i></div>
+        <h3>Doping</h3>
+        <ul><li><b>5 drogas:</b> cocaína, marihuana, anfetamina, metanfetamina y morfina</li><li><b>10 drogas:</b> además opiáceos, antidepresivos tricíclicos, benzodiacepinas, metadona y fenciclidina</li></ul>
+        <p class="req no">Pregunte los requisitos al escribirnos</p>
+        <a data-wa="Hola, quisiera el precio del doping." href="#">Consultar precio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== A domicilio ===== -->
+<section class="sec blanca" id="domicilio">
+  <div class="wrap domi">
+    <div class="sec-cab">
+      <h2>Si no puede venir, vamos a su casa</h2>
+      <p>El servicio a domicilio es para personas que no pueden movilizarse hasta el laboratorio: adultos mayores, personas en cama o con alguna limitación física. Tomamos la muestra en su casa con el mismo cuidado que en el laboratorio.</p>
+      <a class="btn btn-wa" style="margin-top:26px" data-wa="Hola, quisiera coordinar una toma de muestra a domicilio." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2 2.9 2.6 5.5 5.6 6l1.2-1.3-1.9-1-1 .7a5 5 0 0 1-2.3-2.4l.7-1-1-1.9z"/></svg>Coordinar a domicilio</a>
+    </div>
+    <div class="cuadro">
+      <h3>Así funciona</h3>
+      <ol class="pasos">
+        <li><div><b>Nos escribe por WhatsApp</b>Nos dice qué examen necesita y dónde vive.</div></li>
+        <li><div><b>Le confirmamos día y hora</b>Y le explicamos si debe estar en ayunas.</div></li>
+        <li><div><b>Tomamos la muestra en su casa</b>La traemos al laboratorio para analizarla.</div></li>
+        <li><div><b>Recibe sus resultados</b>Le avisamos en cuanto estén listos.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Antes de venir ===== -->
+<section class="sec" id="preparacion">
+  <div class="wrap">
+    <div class="sec-cab">
+      <h2>Antes de venir</h2>
+      <p>La comida cambia por unas horas los niveles de algunas sustancias en la sangre. Por eso unos exámenes piden ayuno y otros no.</p>
+    </div>
+    <div class="prepara">
+      <div class="col con">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg>Con ayuno de 8 a 12 horas</h3>
+        <ul><li>Glucosa</li><li>Perfil de lípidos (colesterol y triglicéridos)</li><li>Insulina</li><li>Vitamina D</li><li>Paquetes de examen general</li></ul>
+        <p class="consejo">Puede tomar agua. Venga temprano: abrimos a las 6:30 a.m.</p>
+      </div>
+      <div class="col sin">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Sin ayuno</h3>
+        <ul><li>Tiroides (TSH, T3 y T4)</li><li>Exámenes de orina</li><li>Pruebas rápidas, como antígenos y embarazo</li></ul>
+        <p class="consejo">¿Tiene dudas con su examen? Escríbanos antes de venir y le decimos cómo prepararse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Quiénes somos ===== -->
+<section class="sec blanca" id="nosotros">
+  <div class="wrap somos">
+    <figure class="foto">
+      <img src="img/fachada.webp" alt="Fachada del Laboratorio Clínico Poás en San Pedro de Poás" width="1080" height="428" loading="lazy">
+      <figcaption>Nuestro laboratorio, 100 m al norte del Mercado Municipal</figcaption>
+    </figure>
+    <div class="texto">
+      <h2>25 años al servicio de Poás</h2>
+      <p>Laboratorio Clínico Poás es un laboratorio microbiológico y químico clínico ubicado a 100 metros del Mercado Municipal de San Pedro de Poás.</p>
+      <p>Nuestro equipo de profesionales en microbiología y química clínica trabaja con altos estándares éticos, para que cada resultado sea preciso y confiable.</p>
+      <div class="firma"><span class="ini" aria-hidden="true">MB</span><div><b>Dra. Mónica Bolaños Villalobos</b>A cargo del laboratorio</div></div>
+    </div>
+    <figure class="opinion">
+      <blockquote>
+        <p>"Este servicio fue prestado profesionalmente, rápidamente, y cordialmente únicamente con el objetivo de ayudar a alguien en necesidad."</p>
+        <p>"El primero de enero del 2022 por razones de emergencia mi hija y yo necesitamos la prueba del covid. [...] Al explicarle nuestro predicamento ella, cordialmente, acordó ayudarnos."</p>
+      </blockquote>
+      <figcaption><span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span><b>Eric E.</b><span>Opinión en Google</span><a href="https://www.google.com/maps/place/Laboratorio+Cl%C3%ADnico+Po%C3%A1s/@10.078093,-84.2461808,17z" target="_blank" rel="noopener">Ver opiniones en Google</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Horario y ubicación ===== -->
+<section class="sec" id="ubicacion">
+  <div class="wrap">
+    <div class="sec-cab">
+      <h2>Horario y ubicación</h2>
+      <p>100 metros al norte del Mercado Municipal de San Pedro de Poás, Alajuela.</p>
+    </div>
+    <div class="ubica">
+      <div>
+        <p class="estado"><i class="punto" id="puntoUbi"></i><span id="estadoUbi">Horario de atención</span></p>
+        <table class="tabla" id="tablaHorario">
+          <tr data-d="1"><td>Lunes a viernes</td><td>6:30 a.m. a 5:00 p.m.</td></tr>
+          <tr data-d="6"><td>Sábado</td><td>7:00 a.m. a 11:30 a.m.</td></tr>
+          <tr data-d="0"><td>Domingo y feriados</td><td>Cerrado</td></tr>
+        </table>
+        <ul class="datos">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div>Teléfono<br><a href="tel:+50624484976">2448 4976</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2 2.9 2.6 5.5 5.6 6l1.2-1.3-1.9-1-1 .7a5 5 0 0 1-2.3-2.4l.7-1-1-1.9z"/></svg><div>WhatsApp<br><a data-wa="Hola, quisiera hacer una consulta." href="#" id="waTexto">8342 5937</a><!-- cambiar junto con NUM --></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div>Correo<br><a href="mailto:labclinicopoas@gmail.com">labclinicopoas@gmail.com</a></div></li>
+        </ul>
+        <div class="rutas">
+          <a class="btn btn-linea" href="https://waze.com/ul?ll=10.078093,-84.2461808&navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+          <a class="btn btn-linea" href="https://www.google.com/maps/dir/?api=1&destination=10.078093,-84.2461808" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa de Laboratorio Clínico Poás" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=10.078093,-84.2461808&z=17&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <img src="img/icono-blanco.webp" alt="" width="64" height="90">
+    <h2>¿Tiene que hacerse un examen?</h2>
+    <p>Escríbanos y le decimos el precio, cómo prepararse y a qué hora venir.</p>
+    <a class="btn" data-wa="Hola, quisiera consultar por un examen." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2 2.9 2.6 5.5 5.6 6l1.2-1.3-1.9-1-1 .7a5 5 0 0 1-2.3-2.4l.7-1-1-1.9z"/></svg>Escribir por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="marca" href="#inicio"><img src="img/icono-blanco.webp" alt="" width="27" height="38"><b>Laboratorio<span>Clínico Poás</span></b></a>
+      <p style="margin-top:14px;max-width:30rem">100 m norte del Mercado Municipal, San Pedro de Poás, Alajuela. Teléfono 2448 4976.</p>
+    </div>
+    <div class="redes">
+      <a href="https://www.facebook.com/profile.php?id=100088319155750" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a>
+      <a href="https://www.instagram.com/labclinicopoas/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    </div>
+    <div class="credito"><span>© <span id="anio">2026</span> Laboratorio Clínico Poás</span><span>Diseñado por Kevin Campos Vega</span></div>
+  </div>
+</footer>
+
+<a class="flota" data-wa="Hola, quisiera hacer una consulta." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2 2.9 2.6 5.5 5.6 6l1.2-1.3-1.9-1-1 .7a5 5 0 0 1-2.3-2.4l.7-1-1-1.9z"/></svg></a>
+
+<script>
+/* ===== WhatsApp: cambiar aquí el número (con 506 adelante) ===== */
+var NUM='50683425937';
+document.querySelectorAll('[data-wa]').forEach(function(a){
+  a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(a.getAttribute('data-wa'));
+  a.target='_blank';a.rel='noopener';
+});
+
+/* ===== Exámenes de la gradilla =====
+   tapa: color del tapón; liq: color de la muestra; vaso: true para el frasco de orina */
+var TUBOS=[
+  {id:'hemograma',corto:'Hemograma',nombre:'Hemograma completo',tapa:'#8B6AD6',liq:'#9E1B22',ayuno:false,
+   txt:'Revisa glóbulos rojos, glóbulos blancos y plaquetas. Ayuda a detectar anemia, infecciones y problemas de coagulación.'},
+  {id:'glucosa',corto:'Glucosa',nombre:'Glucosa',tapa:'#8C97A3',liq:'#9E1B22',ayuno:true,
+   txt:'Mide el azúcar en la sangre. Sirve para detectar o controlar la diabetes y la hipoglicemia.'},
+  {id:'lipidos',corto:'Lípidos',nombre:'Perfil de lípidos',tapa:'#E0AE33',liq:'#9E1B22',ayuno:true,
+   txt:'Mide colesterol total, colesterol HDL (bueno), LDL (malo) y triglicéridos, para cuidar su corazón.'},
+  {id:'tiroides',corto:'Tiroides',nombre:'Tiroides (TSH, T3 y T4)',tapa:'#E0AE33',liq:'#9E1B22',ayuno:false,
+   txt:'Revisa cómo trabaja la tiroides, que regula la energía, el peso y el ánimo.'},
+  {id:'vitd',corto:'Vitamina D',nombre:'Vitamina D',tapa:'#E0AE33',liq:'#9E1B22',ayuno:true,
+   txt:'Mide sus niveles de vitamina D, importante para los huesos, los músculos y las defensas.'},
+  {id:'embarazo',corto:'Embarazo',nombre:'Prueba de embarazo',tapa:'#D8473C',liq:'#9E1B22',ayuno:false,
+   txt:'Detecta la hormona del embarazo (HCG) en la sangre. Es una prueba rápida.'},
+  {id:'orina',corto:'Orina',nombre:'Orina general',tapa:'#1E9C93',liq:'#F2C14E',ayuno:false,vaso:true,
+   txt:'Revisa la orina para detectar infecciones urinarias, problemas en los riñones y otras alteraciones.'}
+];
+
+function svgTubo(t){
+  if(t.vaso){ /* frasco de orina */
+    return '<svg viewBox="0 0 46 150" aria-hidden="true">'+
+      '<rect x="4" y="58" width="38" height="10" rx="3" fill="'+t.tapa+'"/>'+
+      '<path d="M7 70h32l-2 70a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z" fill="#EEF3FA" stroke="#B9C8DE" stroke-width="1.5"/>'+
+      '<path d="M8.5 98h29l-1.3 42a5 5 0 0 1-5 5H14.8a5 5 0 0 1-5-5z" fill="'+t.liq+'" opacity=".85"/>'+
+      '<rect x="11" y="78" width="24" height="14" rx="2" fill="#fff" stroke="#D9E3F2"/></svg>';
+  }
+  return '<svg viewBox="0 0 46 150" aria-hidden="true">'+
+    '<rect x="9" y="2" width="28" height="26" rx="5" fill="'+t.tapa+'"/>'+
+    '<rect x="9" y="20" width="28" height="4" fill="rgba(0,0,0,.12)"/>'+
+    '<path d="M12 28h22v106a11 11 0 0 1-22 0z" fill="#EEF3FA" stroke="#B9C8DE" stroke-width="1.5"/>'+
+    '<path d="M13.3 86h19.4v48a9.7 9.7 0 0 1-19.4 0z" fill="'+t.liq+'"/>'+
+    '<rect x="13.3" y="40" width="19.4" height="38" fill="#fff" stroke="#D9E3F2"/>'+
+    '<path d="M17 48h12M17 54h12M17 60h8" stroke="#C3CFE2" stroke-width="2"/></svg>';
+}
+var icoAyuno='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg>';
+var icoLibre='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var cont=document.getElementById('tubos'),ficha=document.getElementById('ficha');
+TUBOS.forEach(function(t,i){
+  var b=document.createElement('button');
+  b.className='tubo';b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML=svgTubo(t)+'<span>'+t.corto+'</span>';
+  b.addEventListener('click',function(){elegir(i)});
+  cont.appendChild(b);
+});
+function elegir(i){
+  var t=TUBOS[i];
+  cont.querySelectorAll('.tubo').forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+  var msg='Hola, quisiera consultar por el examen de '+t.nombre+'.';
+  ficha.innerHTML='<h3><i style="background:'+t.tapa+'"></i>'+t.nombre+'</h3><p>'+t.txt+'</p>'+
+    (t.ayuno?'<span class="prep ayuno">'+icoAyuno+'Ayuno de 8 a 12 horas</span>':'<span class="prep libre">'+icoLibre+'No requiere ayuno</span>')+
+    '<div><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+NUM+'?text='+encodeURIComponent(msg)+'">Consultar este examen</a></div>';
+}
+elegir(1);
+
+/* ===== Abierto o cerrado según la hora de Costa Rica ===== */
+(function(){
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Costa_Rica',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  var g=function(k){return (p.find(function(x){return x.type===k})||{}).value};
+  var dias={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var d=dias[g('weekday')],m=(parseInt(g('hour'),10)%24)*60+parseInt(g('minute'),10);
+  var H={1:[390,1020],2:[390,1020],3:[390,1020],4:[390,1020],5:[390,1020],6:[420,690]};
+  var hoy=H[d],abierto=hoy&&m>=hoy[0]&&m<hoy[1];
+  var f=function(min){var h=Math.floor(min/60),mm=min%60,s=h>=12?'p.m.':'a.m.';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+s};
+  var txt;
+  if(abierto){txt='Abierto ahora, cierra a las '+f(hoy[1])}
+  else if(hoy&&m<hoy[0]){txt='Cerrado, hoy abre a las '+f(hoy[0])}
+  else{var n=(d+1)%7;while(!H[n])n=(n+1)%7;txt='Cerrado, abre '+(n===(d+1)%7?'mañana':(n===1?'el lunes':'el sábado'))+' a las '+f(H[n][0])}
+  ['Hero','Ubi'].forEach(function(k){
+    document.getElementById('estado'+k).textContent=txt;
+    document.getElementById('punto'+k).classList.toggle('on',!!abierto);
+  });
+  var fila=document.querySelector('#tablaHorario tr[data-d="'+(d>=1&&d<=5?1:d)+'"]');
+  if(fila)fila.classList.add('hoy');
+})();
+
+/* ===== Detalles ===== */
+document.getElementById('anio').textContent=new Date().getFullYear();
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('sc',scrollY>8)},{passive:true});
+</script>
+</body>
+</html>
