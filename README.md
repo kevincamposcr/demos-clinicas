@@ -18,6 +18,6 @@ Las preguntas frecuentes son de ejemplo y se ajustan con lo que confirme cada cl
 
 ## Lote 2: veterinarias y estética
 
-Ocho demos nuevas, cada una con su propio mundo visual: `naturalvet-san-ramon`, `home-grecia`, `calico-san-ramon`, `odontopet-grecia`, `qb-grecia`, `arguedas-cruz-heredia`, `shaddai-alajuela` y `paula-rojas-heredia`.
+De este lote queda solo `home-grecia`; las demás demos de este repositorio se quitaron el 17 de diciembre de 2026, junto con las 30 clínicas dentales (queda también `laboratorio-clinico-poas`).
 
 Usan fotos, logos y datos publicados por cada negocio (Google Maps, Facebook e Instagram). Incluyen recorrido horizontal con scroll, videos de redes que solo se cargan al tocarlos (no se conecta con terceros antes), estado "Abierto ahora" en vivo y barra de contacto fija en celular. Fuentes alojadas en la propia carpeta; sin dependencias externas.
